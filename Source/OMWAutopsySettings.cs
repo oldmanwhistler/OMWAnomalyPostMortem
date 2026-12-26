@@ -100,10 +100,11 @@ namespace OMWAnomalyPostMortem
             DrawTableRow(new Rect(0f, y, viewRect.width, 40f), widths, new[]
             {
                 "OMW_SkillLevelColumn".Translate().ToString(),
+                "OMW_SkillFactorColumn".Translate().ToString(),
                 "OMW_StudyAmountColumn".Translate().ToString(),
+                "OMW_BioferriteColumn".Translate().ToString(),
                 "OMW_TwistedMeatColumn".Translate().ToString(),
-                "OMW_ButcherMeatColumn".Translate().ToString(),
-                "OMW_BioferriteColumn".Translate().ToString()
+                "OMW_ButcherMeatColumn".Translate().ToString()
             }, header: true);
             y += 40f;
 
@@ -117,10 +118,11 @@ namespace OMWAnomalyPostMortem
                 string[] values =
                 {
                     skill.ToString(),
+                    skillFactor.ToString("0.##"),
                     study.ToString("0.##"),
+                    bioferrite.ToString("0"),
                     twistedMeat.ToString("0"),
                     butcherMeat.ToString("0"),
-                    bioferrite.ToString("0")
                 };
                 DrawTableRow(new Rect(0f, y, viewRect.width, rowHeight), widths, values, header: false);
                 y += rowHeight;
@@ -194,10 +196,6 @@ namespace OMWAnomalyPostMortem
 
         private static float ButcheredTwistedMeat(ThingDef entity, int cookingSkill)
         {
-            RaceProperties race = entity.race;
-            if (race == null || race.meatDef != ThingDefOf.Meat_Twisted)
-                return 0f;
-
             float meatAmount = entity.GetStatValueAbstract(StatDefOf.MeatAmount);
             float efficiency = Mathf.Min(1.5f, 0.75f + 0.025f * Mathf.Clamp(cookingSkill, 0, 20));
             return Mathf.RoundToInt(meatAmount * efficiency);

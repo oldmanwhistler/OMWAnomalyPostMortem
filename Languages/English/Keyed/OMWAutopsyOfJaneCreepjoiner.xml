@@ -10,10 +10,11 @@
   <OMW_PrepareRemovalDone>All entity dissection circles were removed and their active bills were interrupted.</OMW_PrepareRemovalDone>
   <OMW_EntityLabel>Entity</OMW_EntityLabel>
   <OMW_NoEntityDefs>No entity types were found.</OMW_NoEntityDefs>
-  <OMW_SkillLevelColumn>Intellectual skill</OMW_SkillLevelColumn>
-  <OMW_StudyAmountColumn>Anomaly study</OMW_StudyAmountColumn>
+  <OMW_SkillLevelColumn>Skill</OMW_SkillLevelColumn>
+  <OMW_SkillFactorColumn>Converted</OMW_SkillFactorColumn>
+  <OMW_StudyAmountColumn>Dark Study</OMW_StudyAmountColumn>
   <OMW_TwistedMeatColumn>Twisted meat</OMW_TwistedMeatColumn>
-  <OMW_ButcherMeatColumn>Twisted meat from butchering</OMW_ButcherMeatColumn>
+  <OMW_ButcherMeatColumn>Butchering</OMW_ButcherMeatColumn>
   <OMW_BioferriteColumn>Bioferrite</OMW_BioferriteColumn>
   <OMW_AnalysisEntityFacts>Body size: {0}  |  Bioferrite density: {1}  |  Study type: {2}  |  Total anomaly study: {3}  |  Study per day: {4}</OMW_AnalysisEntityFacts>
   <OMW_DissectDebugLog>Dissection | Intellectual {0} | Entity: {1} | Study: {2} +{3} | Twisted meat: {4} | Bioferrite: {5}</OMW_DissectDebugLog>
