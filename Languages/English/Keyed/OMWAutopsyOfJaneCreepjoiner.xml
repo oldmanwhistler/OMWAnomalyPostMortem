@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <OMW_SettingsCategory>Entity dissection</OMW_SettingsCategory>
+  <OMW_ControlsTab>Controls</OMW_ControlsTab>
+  <OMW_AnalysisTab>Analysis</OMW_AnalysisTab>
+  <OMW_DebugLoggingLabel>Log dissection details</OMW_DebugLoggingLabel>
+  <OMW_DebugLoggingDescription>Write the worker's Intellectual skill, entity, anomaly study type and amount, twisted meat, and bioferrite yield to the log for every dissection.</OMW_DebugLoggingDescription>
+  <OMW_PrepareRemovalButton>Prepare for mod removal</OMW_PrepareRemovalButton>
+  <OMW_PrepareRemovalConfirm>This will destroy every entity dissection circle on every loaded map and interrupt pawns currently using one. This cannot be undone. Continue?</OMW_PrepareRemovalConfirm>
+  <OMW_PrepareRemovalDone>All entity dissection circles were removed and their active bills were interrupted.</OMW_PrepareRemovalDone>
+  <OMW_EntityLabel>Entity</OMW_EntityLabel>
+  <OMW_NoEntityDefs>No entity types were found.</OMW_NoEntityDefs>
+  <OMW_SkillLevelColumn>Intellectual skill</OMW_SkillLevelColumn>
+  <OMW_StudyAmountColumn>Anomaly study</OMW_StudyAmountColumn>
+  <OMW_TwistedMeatColumn>Twisted meat</OMW_TwistedMeatColumn>
+  <OMW_ButcherMeatColumn>Twisted meat from butchering</OMW_ButcherMeatColumn>
+  <OMW_BioferriteColumn>Bioferrite</OMW_BioferriteColumn>
+  <OMW_AnalysisEntityFacts>Body size: {0}   Bioferrite density: {1}   Study type: {2}   Total anomaly study: {3}   Study per day: {4}</OMW_AnalysisEntityFacts>
+  <OMW_AnalysisHarbingerFacts>Fully grown Harbinger Tree digestion time: {0} days   Tree yield: {1} twisted meat and {2} bioferrite</OMW_AnalysisHarbingerFacts>
+  <OMW_DissectDebugLog>Dissection | Intellectual {0} | Entity: {1} | Study: {2} +{3} | Twisted meat: {4} | Bioferrite: {5}</OMW_DissectDebugLog>
+</LanguageData>

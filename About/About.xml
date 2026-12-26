@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ModMetaData>
+  <name>[OMW] Anomaly: Post Mortem</name>
+  <packageId>oldmanwhistler.AnomalyPostMortem</packageId>
+  <author>oldmanwhistler</author>
+  <description>FIXME
+</description>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+</ModMetaData>
