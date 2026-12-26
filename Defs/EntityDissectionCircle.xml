@@ -10,7 +10,7 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories><li>BuildingsMisc</li></thingCategories>
     <graphicData>
-      <texPath>Things/Building/ResearchBench</texPath>
+      <texPath>Things/Building/DissectionCircle</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1.25,1.25)</drawSize>
     </graphicData>
@@ -35,7 +35,6 @@
     <costStuffCount>75</costStuffCount>
     <stuffCategories>
       <li>Metallic</li>
-      <li>Woody</li>
       <li>Stony</li>
     </stuffCategories>
     <costList>
@@ -46,11 +45,6 @@
       <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
       <workTableRoomRole>Laboratory</workTableRoomRole>
     </building>
-    <comps>
-      <li Class="CompProperties_AffectedByFacilities">
-        <linkableFacilities><li>ToolCabinet</li></linkableFacilities>
-      </li>
-    </comps>
     <placeWorkers>
       <li>PlaceWorker_ShowFacilitiesConnections</li>
       <li>PlaceWorker_PreventInteractionSpotOverlap</li>
