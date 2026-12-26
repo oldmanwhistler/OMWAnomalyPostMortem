@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace OMWAnomalyPostMortem
@@ -16,7 +15,7 @@ namespace OMWAnomalyPostMortem
         public override void Notify_IterationCompleted(Pawn billDoer, List<Thing> ingredients)
         {
             int intellectualLevel = billDoer.skills?.GetSkill(SkillDefOf.Intellectual).Level ?? 0;
-            float skillFactor = 0.25f + 0.05f * Mathf.Clamp(intellectualLevel, 0, 20);
+            float skillFactor = EntityDissectionCalculations.SkillFactor(intellectualLevel);
 
             foreach (Thing ingredient in GenList.ListFullCopy<Thing>(ingredients))
             {
@@ -28,14 +27,13 @@ namespace OMWAnomalyPostMortem
                     string studyType = "None";
                     if (studiable != null && studiable.KnowledgeCategory != null)
                     {
-                        studyAmount = studiable.AdjustedAnomalyKnowledgePerStudy * skillFactor;
+                        studyAmount = EntityDissectionCalculations.StudyAmount(entity.def.defName, skillFactor);
                         studyType = studiable.KnowledgeCategory.LabelCap;
                         Find.StudyManager.StudyAnomaly(billDoer, billDoer, studyAmount, studiable.KnowledgeCategory);
                     }
 
-                    float bodySize = Mathf.Max(0f, entity.BodySize);
-                    int twistedMeatCount = Mathf.RoundToInt(30f * bodySize * skillFactor);
-                    int bioferriteCount = Mathf.RoundToInt(15f * bodySize * skillFactor);
+                    int twistedMeatCount = EntityDissectionCalculations.TwistedMeatCount(entity.def.defName, skillFactor);
+                    int bioferriteCount = EntityDissectionCalculations.BioferriteCount(entity.def.defName, skillFactor);
                     SpawnOutput(ThingDefOf.Meat_Twisted, twistedMeatCount, billDoer);
                     SpawnOutput(ThingDefOf.Bioferrite, bioferriteCount, billDoer);
 

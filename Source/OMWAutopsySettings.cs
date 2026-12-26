@@ -81,7 +81,7 @@ namespace OMWAnomalyPostMortem
             float bodySize = selected.race?.baseBodySize ?? 1f;
             CompProperties_ProducesBioferrite? bioferriteComp = selected.GetCompProperties<CompProperties_ProducesBioferrite>();
             float bioferriteDensity = bioferriteComp?.bioferriteDensity ?? 0f;
-            float totalStudy = EntityStudyTotal(selected);
+            float totalStudy = EntityDissectionCalculations.TotalStudyAmount(selected.defName);
             KnowledgeCategoryDef? studyCategory = EntityKnowledgeCategory(selected);
             string studyType = studyCategory?.LabelCap.ToString() ?? "-";
             float studyPerDay = StudyPerDay(selected, totalStudy);
@@ -111,12 +111,11 @@ namespace OMWAnomalyPostMortem
 
             for (int skill = 0; skill <= 20; skill++)
             {
-                float skillFactor = DissectionSkillFactor(skill);
-                float study = EntityStudyPerStudy(selected) * skillFactor;
-                float entityBodySize = selected.race?.baseBodySize ?? 1f;
-                float twistedMeat = Mathf.RoundToInt(30f * entityBodySize * skillFactor);
+                float skillFactor = EntityDissectionCalculations.SkillFactor(skill);
+                float study = EntityDissectionCalculations.StudyAmount(selected.defName, skillFactor);
+                int twistedMeat = EntityDissectionCalculations.TwistedMeatCount(selected.defName, skillFactor);
                 float butcherMeat = ButcheredTwistedMeat(selected, skill);
-                float bioferrite = Mathf.RoundToInt(15f * entityBodySize * skillFactor);
+                int bioferrite = EntityDissectionCalculations.BioferriteCount(selected.defName, skillFactor);
                 string[] values =
                 {
                     skill.ToString(),
@@ -163,20 +162,6 @@ namespace OMWAnomalyPostMortem
                 .ToList();
         }
 
-        private static float EntityStudyPerStudy(ThingDef entity)
-        {
-            return EntityStudyTotal(entity) / 5f;
-        }
-
-        private static float EntityStudyTotal(ThingDef entity)
-        {
-            CompProperties_Studiable comp = entity.GetCompProperties<CompProperties_Studiable>();
-            object? configuredAmount = comp == null
-                ? null
-                : typeof(CompProperties_Studiable).GetField("anomalyKnowledge", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(comp);
-            return configuredAmount is float amount ? amount : entity.race?.anomalyKnowledge ?? 0f;
-        }
-
         private static KnowledgeCategoryDef? EntityKnowledgeCategory(ThingDef entity)
         {
             CompProperties_Studiable comp = entity.GetCompProperties<CompProperties_Studiable>();
@@ -218,11 +203,6 @@ namespace OMWAnomalyPostMortem
             float meatAmount = entity.GetStatValueAbstract(StatDefOf.MeatAmount);
             float efficiency = Mathf.Min(1.5f, 0.75f + 0.025f * Mathf.Clamp(cookingSkill, 0, 20));
             return Mathf.RoundToInt(meatAmount * efficiency);
-        }
-
-        private static float DissectionSkillFactor(int skill)
-        {
-            return 0.25f + 0.05f * Mathf.Clamp(skill, 0, 20);
         }
 
         private static float[] ColumnWidths(float totalWidth)
