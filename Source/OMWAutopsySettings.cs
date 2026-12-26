@@ -1,5 +1,8 @@
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Text;
 using System.Reflection;
 using RimWorld;
 using UnityEngine;
@@ -54,8 +57,74 @@ namespace OMWAnomalyPostMortem
                     title: "OMW_PrepareRemovalButton".Translate()));
             }
 
+            Rect exportButtonRect = new Rect(rect.x, buttonRect.yMax + 12f, Mathf.Min(300f, rect.width), 36f);
+            if (Widgets.ButtonText(exportButtonRect, "OMW_ExportAnalysisButton".Translate()))
+                ExportAnalysisToMarkdown();
+
             if (oldLogging != debugLogging)
                 Mod.WriteSettings();
+        }
+
+        private void ExportAnalysisToMarkdown()
+        {
+            List<ThingDef> entities = EntityDefs();
+            if (entities.Count == 0)
+            {
+                Messages.Message("OMW_NoEntityDefs".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+                return;
+            }
+
+            StringBuilder markdown = new StringBuilder();
+            markdown.AppendLine("# Entity Dissection");
+            foreach (ThingDef entity in entities)
+            {
+                float bodySize = entity.race?.baseBodySize ?? 1f;
+                CompProperties_ProducesBioferrite? bioferriteComp = entity.GetCompProperties<CompProperties_ProducesBioferrite>();
+                float bioferriteDensity = bioferriteComp?.bioferriteDensity ?? 1f;
+                float totalStudy = EntityDissectionCalculations.TotalStudyAmount(entity.defName);
+                KnowledgeCategoryDef? studyCategory = EntityKnowledgeCategory(entity);
+                float studyPerDay = StudyPerDay(entity, totalStudy);
+
+                markdown.AppendLine();
+                markdown.AppendLine($"## {entity.LabelCap}");
+                markdown.AppendLine();
+                markdown.AppendLine($"- Body size: {MarkdownNumber(bodySize)}");
+                markdown.AppendLine($"- Bioferrite density: {MarkdownNumber(bioferriteDensity)}");
+                markdown.AppendLine($"- Bioferrite per day: {MarkdownNumber(bioferriteDensity * bodySize)}");
+                markdown.AppendLine($"- Study type: {studyCategory?.LabelCap.ToString() ?? "-"}");
+                markdown.AppendLine($"- Total anomaly study: {MarkdownNumber(totalStudy)}");
+                markdown.AppendLine($"- Study per day: {MarkdownNumber(studyPerDay)}");
+                markdown.AppendLine();
+                markdown.AppendLine("| Skill | Converted | Dark Study | Bioferrite | Twisted meat | Butchering |");
+                markdown.AppendLine("| ---: | ---: | ---: | ---: | ---: | ---: |");
+
+                for (int skill = 0; skill <= 25; skill++)
+                {
+                    float skillFactor = EntityDissectionCalculations.SkillFactor(skill);
+                    float study = EntityDissectionCalculations.StudyAmount(entity.defName, skillFactor);
+                    int bioferrite = EntityDissectionCalculations.BioferriteCount(entity.defName, skillFactor);
+                    int twistedMeat = EntityDissectionCalculations.TwistedMeatCount(entity.defName, skillFactor);
+                    float butcherMeat = ButcheredTwistedMeat(entity, skill);
+                    markdown.AppendLine($"| {skill} | {MarkdownNumber(skillFactor)} | {MarkdownNumber(study)} | {bioferrite} | {twistedMeat} | {MarkdownNumber(butcherMeat)} |");
+                }
+            }
+
+            string path = Path.Combine(GenFilePaths.SaveDataFolderPath, "EntityDissection.md");
+            try
+            {
+                File.WriteAllText(path, markdown.ToString(), new UTF8Encoding(false));
+                Messages.Message("OMW_ExportAnalysisComplete".Translate(path), MessageTypeDefOf.PositiveEvent, historical: false);
+            }
+            catch (System.Exception ex)
+            {
+                Log.Error($"[OMW Anomaly: Post Mortem] Failed to export entity analysis Markdown to '{path}': {ex}");
+                Messages.Message("OMW_ExportAnalysisFailed".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            }
+        }
+
+        private static string MarkdownNumber(float value)
+        {
+            return value.ToString("0.##", CultureInfo.InvariantCulture);
         }
 
         private void DrawAnalysis(Rect rect)

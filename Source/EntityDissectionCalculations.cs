@@ -51,7 +51,7 @@ namespace OMWAnomalyPostMortem
         {
             float bodySize = DefDatabase<ThingDef>.GetNamed(entityDefName).race?.baseBodySize ?? 1f;
             // Log.Message($"OMW_DissectDebugLog: TwistedMeatCount | Entity {entityDefName} | Body size {bodySize} | Skill factor {skillFactor} | Result {Mathf.RoundToInt(30f * Mathf.Max(0f, bodySize) * skillFactor)}");    
-            return Mathf.RoundToInt(30f * Mathf.Max(0f, bodySize) * skillFactor);
+            return Mathf.RoundToInt(10f * Mathf.Max(0f, bodySize) * skillFactor);
         }
 
         public static int BioferriteCount(string entityDefName, float skillFactor)
@@ -61,8 +61,7 @@ namespace OMWAnomalyPostMortem
             CompProperties_ProducesBioferrite? bioferriteComp = DefDatabase<ThingDef>.GetNamed(entityDefName).GetCompProperties<CompProperties_ProducesBioferrite>();
             float bioferriteDensity = bioferriteComp?.bioferriteDensity ?? 1f;
 
-            // Log.Message($"OMW_DissectDebugLog: BioferriteCount | Entity {entityDefName} | Body size {bodySize} | Bioferrite density {bioferriteDensity} | Skill factor {skillFactor} | Result {Mathf.RoundToInt(bodySize * bioferriteDensity * skillFactor)}"); 
-            return Mathf.RoundToInt(bodySize * bioferriteDensity * skillFactor);
+            return Mathf.RoundToInt(2.1f * bodySize * bioferriteDensity * skillFactor);
         }
 
         public static float TotalStudyAmount(string entityDefName)
