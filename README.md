@@ -8,7 +8,9 @@ For "ambient horror" Anomaly playthroughs. Adds a dissection circle workbench th
 
 ## Inspiration
 
-Inspired by the "entity dissection table" from Void Universe - DLC Collaboration. I really like cosmic horror as a genre but if I have to build another holding platform then I'm going uninstall anomaly. Switching entity research to dissection is a better way to handle entity research during a nomadic or gravship playthrough.
+Inspired by the "entity dissection table" from Void Universe - DLC Collaboration. Switching entity study from capture to dissection is an elegant solution for playing with ambient horror during a nomadic or gravship playthrough.
+
+I enjoy the cosmic horror genre, but if I have to build another holding platform then I'm going uninstall anomaly.
 
 ## Requirements
 

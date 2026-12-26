@@ -32,13 +32,12 @@
     <hasInteractionCell>true</hasInteractionCell>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <surfaceType>Item</surfaceType>
-    <costStuffCount>75</costStuffCount>
+    <costStuffCount>100</costStuffCount>
     <stuffCategories>
       <li>Metallic</li>
       <li>Stony</li>
     </stuffCategories>
     <costList>
-      <WoodLog>20</WoodLog>
     </costList>
     <inspectorTabs><li>ITab_Bills</li></inspectorTabs>
     <building>

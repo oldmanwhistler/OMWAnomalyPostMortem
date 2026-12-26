@@ -80,22 +80,20 @@ namespace OMWAnomalyPostMortem
 
             float bodySize = selected.race?.baseBodySize ?? 1f;
             CompProperties_ProducesBioferrite? bioferriteComp = selected.GetCompProperties<CompProperties_ProducesBioferrite>();
-            float bioferriteDensity = bioferriteComp?.bioferriteDensity ?? 0f;
+            float bioferriteDensity = bioferriteComp?.bioferriteDensity ?? 1f;
             float totalStudy = EntityDissectionCalculations.TotalStudyAmount(selected.defName);
             KnowledgeCategoryDef? studyCategory = EntityKnowledgeCategory(selected);
             string studyType = studyCategory?.LabelCap.ToString() ?? "-";
             float studyPerDay = StudyPerDay(selected, totalStudy);
-            float digestDays = HarbingerDigestDays(selected);
             float infoY = rect.y + 42f;
             Widgets.Label(new Rect(rect.x, infoY, rect.width, 22f), "OMW_AnalysisEntityFacts".Translate(
                 bodySize.ToString("0.##"), bioferriteDensity.ToString("0.##"), studyType, totalStudy.ToString("0.##"), studyPerDay.ToString("0.##")));
             infoY += 24f;
-            Widgets.Label(new Rect(rect.x, infoY, rect.width, 22f), "OMW_AnalysisHarbingerFacts".Translate(
-                digestDays.ToString("0.##"), "30", "15"));
 
             Rect tableRect = new Rect(rect.x, infoY + 32f, rect.width, rect.yMax - infoY - 32f);
             float rowHeight = 20f;
-            Rect viewRect = new Rect(0f, 0f, tableRect.width - 16f, 40f + rowHeight * 21f);
+            // 21f
+            Rect viewRect = new Rect(0f, 0f, tableRect.width - 16f, 40f + rowHeight * 60f);
             Widgets.BeginScrollView(tableRect, ref analysisScrollPosition, viewRect);
             float[] widths = ColumnWidths(viewRect.width);
             float y = 0f;
@@ -109,7 +107,7 @@ namespace OMWAnomalyPostMortem
             }, header: true);
             y += 40f;
 
-            for (int skill = 0; skill <= 20; skill++)
+            for (int skill = -20; skill <= 40; skill++)
             {
                 float skillFactor = EntityDissectionCalculations.SkillFactor(skill);
                 float study = EntityDissectionCalculations.StudyAmount(selected.defName, skillFactor);
@@ -121,7 +119,7 @@ namespace OMWAnomalyPostMortem
                     skill.ToString(),
                     study.ToString("0.##"),
                     twistedMeat.ToString("0"),
-                    butcherMeat.ToString("0.##"),
+                    butcherMeat.ToString("0"),
                     bioferrite.ToString("0")
                 };
                 DrawTableRow(new Rect(0f, y, viewRect.width, rowHeight), widths, values, header: false);

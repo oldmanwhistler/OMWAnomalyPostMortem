@@ -15,7 +15,6 @@
   <OMW_TwistedMeatColumn>Twisted meat</OMW_TwistedMeatColumn>
   <OMW_ButcherMeatColumn>Twisted meat from butchering</OMW_ButcherMeatColumn>
   <OMW_BioferriteColumn>Bioferrite</OMW_BioferriteColumn>
-  <OMW_AnalysisEntityFacts>Body size: {0}   Bioferrite density: {1}   Study type: {2}   Total anomaly study: {3}   Study per day: {4}</OMW_AnalysisEntityFacts>
-  <OMW_AnalysisHarbingerFacts>Fully grown Harbinger Tree digestion time: {0} days   Tree yield: {1} twisted meat and {2} bioferrite</OMW_AnalysisHarbingerFacts>
+  <OMW_AnalysisEntityFacts>Body size: {0}  |  Bioferrite density: {1}  |  Study type: {2}  |  Total anomaly study: {3}  |  Study per day: {4}</OMW_AnalysisEntityFacts>
   <OMW_DissectDebugLog>Dissection | Intellectual {0} | Entity: {1} | Study: {2} +{3} | Twisted meat: {4} | Bioferrite: {5}</OMW_DissectDebugLog>
 </LanguageData>

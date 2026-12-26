@@ -7,9 +7,39 @@ namespace OMWAnomalyPostMortem
 {
     public static class EntityDissectionCalculations
     {
+        public static int SkillBonusFromWorkbench(ThingDef? workbenchStuff)
+        {
+            switch (workbenchStuff?.defName)
+            {
+                case "BlocksGranite":
+                case "BlocksLimestone":
+                case "BlocksMarble":
+                case "BlocksSandstone":
+                case "BlocksSlate":
+                case "BlocksVacstone":
+                    return -5;                
+                case "Steel":
+                    return -3;
+                case "Obsidian":
+                    return 0;
+                case "Silver":
+                case "Gold":
+                case "Jade":
+                    return 3;
+                case "Uranium":
+                case "Plasteel":
+                    return 5;
+                case "Bioferrite":
+                    return 10;
+                default:
+                    return 0;
+            }
+        }
+
         public static float SkillFactor(int intellectualLevel)
         {
-            return 0.25f + 0.05f * Mathf.Clamp(intellectualLevel, 0, 20);
+            float skill = Mathf.Clamp(intellectualLevel, -10, 30);
+            return 0.4f + (0.0875f * skill);
         }
 
         public static float StudyAmount(string entityDefName, float skillFactor)
@@ -19,12 +49,18 @@ namespace OMWAnomalyPostMortem
 
         public static int TwistedMeatCount(string entityDefName, float skillFactor)
         {
-            return Mathf.RoundToInt(30f * Mathf.Max(0f, BaseBodySize(entityDefName)) * skillFactor);
+            float bodySize = DefDatabase<ThingDef>.GetNamed(entityDefName).race?.baseBodySize ?? 1f;
+            return Mathf.RoundToInt(30f * Mathf.Max(0f, bodySize) * skillFactor);
         }
 
         public static int BioferriteCount(string entityDefName, float skillFactor)
         {
-            return Mathf.RoundToInt(15f * Mathf.Max(0f, BaseBodySize(entityDefName)) * skillFactor);
+            // bioferrite extractor bioferrite per day = pawn’s current body size × its bioferriteDensity
+            float bodySize = DefDatabase<ThingDef>.GetNamed(entityDefName).race?.baseBodySize ?? 1f;
+            CompProperties_ProducesBioferrite? bioferriteComp = DefDatabase<ThingDef>.GetNamed(entityDefName).GetCompProperties<CompProperties_ProducesBioferrite>();
+            float bioferriteDensity = bioferriteComp?.bioferriteDensity ?? 1f;
+
+            return Mathf.RoundToInt(bodySize * bioferriteDensity * skillFactor);
         }
 
         public static float TotalStudyAmount(string entityDefName)
@@ -33,13 +69,10 @@ namespace OMWAnomalyPostMortem
             CompProperties_Studiable comp = entity.GetCompProperties<CompProperties_Studiable>();
             object? configuredAmount = comp == null
                 ? null
-                : typeof(CompProperties_Studiable).GetField("anomalyKnowledge", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(comp);
+                : typeof(CompProperties_Studiable)
+                    .GetField("anomalyKnowledge", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(comp);           
             return configuredAmount is float amount ? amount : entity.race?.anomalyKnowledge ?? 0f;
         }
 
-        private static float BaseBodySize(string entityDefName)
-        {
-            return DefDatabase<ThingDef>.GetNamed(entityDefName).race?.baseBodySize ?? 1f;
-        }
     }
 }

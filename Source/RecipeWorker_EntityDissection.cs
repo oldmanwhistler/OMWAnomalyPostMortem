@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace OMWAnomalyPostMortem
 {
@@ -15,7 +16,13 @@ namespace OMWAnomalyPostMortem
         public override void Notify_IterationCompleted(Pawn billDoer, List<Thing> ingredients)
         {
             int intellectualLevel = billDoer.skills?.GetSkill(SkillDefOf.Intellectual).Level ?? 0;
+            Thing? workbench = billDoer.jobs?.curDriver?.job?.GetTarget(TargetIndex.A).Thing;
+            ThingDef? workbenchStuff = workbench?.Stuff;
+            
+            int workbenchBonus = EntityDissectionCalculations.SkillBonusFromWorkbench(workbenchStuff);
+            intellectualLevel += workbenchBonus;
             float skillFactor = EntityDissectionCalculations.SkillFactor(intellectualLevel);
+            
 
             foreach (Thing ingredient in GenList.ListFullCopy<Thing>(ingredients))
             {
