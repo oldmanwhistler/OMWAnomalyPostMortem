@@ -15,13 +15,10 @@
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
     <fillPercent>0.5</fillPercent>
-    <useHitPoints>true</useHitPoints>
+    <useHitPoints>false</useHitPoints>
     <statBases>
-      <WorkToBuild>1000</WorkToBuild>
-      <MaxHitPoints>180</MaxHitPoints>
-      <Flammability>1.0</Flammability>
-      <Cleanliness>-15</Cleanliness>
-      <Mass>20</Mass>
+      <WorkToBuild>0</WorkToBuild>
+      <WorkTableEfficiencyFactor>0.7</WorkTableEfficiencyFactor>
     </statBases>
     <size>(1,1)</size>
     <designationCategory>Anomaly</designationCategory>
