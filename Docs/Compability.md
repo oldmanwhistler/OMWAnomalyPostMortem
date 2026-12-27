@@ -24,3 +24,4 @@ No interaction. The entity dissection circle is available sooner than the entity
 [Cybranian - Anomaly Janus Mask](https://steamcommunity.com/sharedfiles/filedetails/?id=3852312543)
 [Old Passenger's Anomaly Expand](https://steamcommunity.com/sharedfiles/filedetails/?id=3810767837)
 [Cthulhu - Anomaly Expansion异象扩展：克苏鲁](https://steamcommunity.com/sharedfiles/filedetails/?id=3740564738)
+[Anomaly: Void Archive](https://steamcommunity.com/sharedfiles/filedetails/?id=3863732038)
