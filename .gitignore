@@ -5,3 +5,9 @@
 /Source/obj/**
 README.md.bbcode
 *.dds.zstd
+AGENTS.md
+// Stupid bug with Atlas when using textures from other mods.
+Textures/Things/Building/UV_ResearchBenchButcher/UV_ResearchBenchButcher_east.png
+Textures/Things/Building/UV_ResearchBenchButcher/UV_ResearchBenchButcher_north.png
+Textures/Things/Building/UV_ResearchBenchButcher/UV_ResearchBenchButcher_south.png
+Textures/Things/Building/UV_ResearchBenchButcher/UV_ResearchBenchButcher_west.png

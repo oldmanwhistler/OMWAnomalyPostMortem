@@ -8,4 +8,13 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>ludeon.rimworld.anomaly</packageId>
+      <displayName>RimWorld Anomaly DLC</displayName>
+    </li>
+  </modDependencies>  
+  <loadAfter>
+    <li>hailuan.voiduniverse</li>
+  </loadAfter>
 </ModMetaData>
