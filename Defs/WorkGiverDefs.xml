@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorkGiverDef>
+    <defName>OMW_DoEntityDissection</defName>
+    <label>dissect entity corpses</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>DarkStudy</workType>
+    <priorityInType>90</priorityInType>
+    <fixedBillGiverDefs>
+      <li>OMW_EntityDissectionCircle</li>
+      <li>OMW_EntityDissectionSpot</li>
+    </fixedBillGiverDefs>
+    <verb>dissecting at</verb>
+    <gerund>dissecting at</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+</Defs>

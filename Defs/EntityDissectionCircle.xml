@@ -26,7 +26,7 @@
     </statBases>
     <size>(1,1)</size>
     <designationCategory>Anomaly</designationCategory>
-    <uiOrder>2100</uiOrder>
+    <uiOrder>2099</uiOrder>
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>
     <hasInteractionCell>true</hasInteractionCell>
@@ -56,44 +56,4 @@
       <li>PlaceWorker_PreventInteractionSpotOverlap</li>
     </placeWorkers>
   </ThingDef>
-
-  <RecipeDef>
-    <defName>OMW_DissectEntityCorpse</defName>
-    <label>dissect entity corpse</label>
-    <description>Dissect an entity corpse for anomaly knowledge and materials.</description>
-    <workerClass>OMWAnomalyPostMortem.RecipeWorker_EntityDissection</workerClass>
-    <jobString>Dissecting entity corpse.</jobString>
-    <workAmount>450</workAmount>
-    <workSpeedStat>EntityStudyRate</workSpeedStat>
-    <workSkill>Intellectual</workSkill>
-    <efficiencyStat>StudyEfficiency</efficiencyStat>
-    <effectWorking>ButcherFlesh</effectWorking>
-    <soundWorking>Recipe_ButcherCorpseFlesh</soundWorking>
-    <interruptIfIngredientIsRotting>true</interruptIfIngredientIsRotting>
-    <uiIconThing>Meat_Muffalo</uiIconThing>
-    <ingredients>
-      <li>
-        <filter><categories><li>CorpsesEntity</li></categories></filter>
-        <count>1</count>
-      </li>
-    </ingredients>
-    <fixedIngredientFilter>
-      <categories><li>CorpsesEntity</li></categories>
-      <specialFiltersToDisallow><li>AllowRotten</li></specialFiltersToDisallow>
-    </fixedIngredientFilter>
-    <recipeUsers><li>OMW_EntityDissectionCircle</li></recipeUsers>
-  </RecipeDef>
-
-  <WorkGiverDef>
-    <defName>OMW_DoEntityDissection</defName>
-    <label>dissect entity corpses</label>
-    <giverClass>WorkGiver_DoBill</giverClass>
-    <workType>DarkStudy</workType>
-    <priorityInType>90</priorityInType>
-    <fixedBillGiverDefs><li>OMW_EntityDissectionCircle</li></fixedBillGiverDefs>
-    <verb>dissecting at</verb>
-    <gerund>dissecting at</gerund>
-    <requiredCapacities><li>Manipulation</li></requiredCapacities>
-    <prioritizeSustains>true</prioritizeSustains>
-  </WorkGiverDef>
 </Defs>

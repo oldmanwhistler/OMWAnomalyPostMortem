@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef>
+    <defName>OMW_DissectEntityCorpse</defName>
+    <label>dissect entity corpse</label>
+    <description>Dissect an entity corpse for anomaly knowledge and materials.</description>
+    <workerClass>OMWAnomalyPostMortem.RecipeWorker_EntityDissection</workerClass>
+    <jobString>Dissecting entity corpse.</jobString>
+    <workAmount>450</workAmount>
+    <workSpeedStat>EntityStudyRate</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <efficiencyStat>StudyEfficiency</efficiencyStat>
+    <effectWorking>ButcherFlesh</effectWorking>
+    <soundWorking>Recipe_ButcherCorpseFlesh</soundWorking>
+    <interruptIfIngredientIsRotting>true</interruptIfIngredientIsRotting>
+    <uiIconThing>Meat_Muffalo</uiIconThing>
+    <ingredients>
+      <li>
+        <filter><categories><li>CorpsesEntity</li></categories></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>CorpsesEntity</li></categories>
+      <specialFiltersToDisallow><li>AllowRotten</li></specialFiltersToDisallow>
+    </fixedIngredientFilter>
+    <recipeUsers>
+      <li>OMW_EntityDissectionCircle</li>
+      <li>OMW_EntityDissectionSpot</li>
+    </recipeUsers>
+  </RecipeDef>
+</Defs>
