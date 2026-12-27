@@ -7,7 +7,6 @@
     <thingClass>Building_WorkTable</thingClass>
     <category>Building</category>
     <selectable>true</selectable>
-    <thingCategories><li>BuildingsMisc</li></thingCategories>
     <graphicData>
       <texPath>Things/Building/DissectionSpot</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
