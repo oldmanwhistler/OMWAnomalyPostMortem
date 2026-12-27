@@ -42,9 +42,10 @@ namespace OMWAnomalyPostMortem
             return Mathf.Clamp(0.4f + (0.0875f * skill), 0f, 3f);
         }
 
-        public static float StudyAmount(string entityDefName, float skillFactor)
+        public static float StudyAmount(string entityDefName)
         {
-            return TotalStudyAmount(entityDefName) / 5f * skillFactor;
+            // VU entity dissection study = comp.AnomalyKnowledge / 4f
+            return TotalStudyAmount(entityDefName) / 4f;
         }
 
         public static int TwistedMeatCount(string entityDefName, float skillFactor)
