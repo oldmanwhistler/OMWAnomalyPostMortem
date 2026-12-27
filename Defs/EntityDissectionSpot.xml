@@ -2,8 +2,8 @@
 <Defs>
 <ThingDef>
     <defName>OMW_EntityDissectionSpot</defName>
-    <label>entity dissection spot</label>
-    <description>A worktable for dissecting entity corpses. Dark Study work yields anomaly knowledge, twisted meat, and bioferrite.</description>
+    <label>entity autopsy spot</label>
+    <description>A circular rune for dissecting entity corpses. Dark Study work yields anomaly knowledge, twisted meat, and bioferrite.</description>
     <thingClass>Building_WorkTable</thingClass>
     <category>Building</category>
     <selectable>true</selectable>

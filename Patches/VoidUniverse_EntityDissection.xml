@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Dlc collaboration - Void universe</li>
+    </mods>
+    <match Class="PatchOperationRemove">
+      <xpath>/Defs/ThingDef[defName="UV_ResearchBenchButcher"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Dlc collaboration - Void universe</li>
+    </mods>
+    <match Class="PatchOperationRemove">
+      <xpath>/Defs/*[defName="UV_DoBillsButcherFlesh"]</xpath>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Dlc collaboration - Void universe</li>
+    </mods>
+    <match Class="PatchOperationRemove">
+      <xpath>/Defs/*[defName="UV_DissectEnty"]</xpath>
+    </match>
+  </Operation>
+</Patch>

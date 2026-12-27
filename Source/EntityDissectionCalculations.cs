@@ -7,40 +7,7 @@ namespace OMWAnomalyPostMortem
 {
     public static class EntityDissectionCalculations
     {
-        public static int SkillBonusFromWorkbench(ThingDef? workbenchStuff)
-        {
-            switch (workbenchStuff?.defName)
-            {
-                case "BlocksGranite":
-                case "BlocksLimestone":
-                case "BlocksMarble":
-                case "BlocksSandstone":
-                case "BlocksSlate":
-                case "BlocksVacstone":
-                    return -5;                
-                case "Steel":
-                    return -3;
-                case "Obsidian":
-                    return 0;
-                case "Silver":
-                case "Gold":
-                case "Jade":
-                    return 3;
-                case "Uranium":
-                case "Plasteel":
-                    return 5;
-                case "Bioferrite":
-                    return 10;
-                default:
-                    return 0;
-            }
-        }
 
-        public static float SkillFactor(int intellectualLevel)
-        {
-            float skill = Mathf.Clamp(intellectualLevel, -10, 30);
-            return Mathf.Clamp(0.4f + (0.0875f * skill), 0f, 3f);
-        }
 
         public static float StudyAmount(string entityDefName)
         {
@@ -55,14 +22,14 @@ namespace OMWAnomalyPostMortem
             return Mathf.RoundToInt(10f * Mathf.Max(0f, bodySize) * skillFactor);
         }
 
-        public static int BioferriteCount(string entityDefName, float skillFactor)
+        public static int BioferriteCount(string entityDefName, float efficiencyFactor = 1f)
         {
             // bioferrite extractor bioferrite per day = pawn’s current body size × its bioferriteDensity
             float bodySize = DefDatabase<ThingDef>.GetNamed(entityDefName).race?.baseBodySize ?? 1f;
             CompProperties_ProducesBioferrite? bioferriteComp = DefDatabase<ThingDef>.GetNamed(entityDefName).GetCompProperties<CompProperties_ProducesBioferrite>();
             float bioferriteDensity = bioferriteComp?.bioferriteDensity ?? 1f;
 
-            return Mathf.RoundToInt(2.1f * bodySize * bioferriteDensity * skillFactor);
+            return Mathf.RoundToInt(bodySize * bioferriteDensity * efficiencyFactor);
         }
 
         public static float TotalStudyAmount(string entityDefName)

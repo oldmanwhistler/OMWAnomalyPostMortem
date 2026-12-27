@@ -2,8 +2,8 @@
 <Defs>
   <ThingDef>
     <defName>OMW_EntityDissectionCircle</defName>
-    <label>entity dissection circle</label>
-    <description>A stuffable worktable for dissecting entity corpses. Dark Study work yields anomaly knowledge, twisted meat, and bioferrite.</description>
+    <label>entity autopsy altar</label>
+    <description>A circular altar for dissecting entity corpses. Dark Study work yields anomaly knowledge, twisted meat, and bioferrite.</description>
     <thingClass>Building_WorkTable</thingClass>
     <category>Building</category>
     <selectable>true</selectable>
@@ -18,6 +18,7 @@
     <fillPercent>0.5</fillPercent>
     <useHitPoints>true</useHitPoints>
     <statBases>
+      <WorkTableEfficiencyFactor>1.0</WorkTableEfficiencyFactor>
       <WorkToBuild>2000</WorkToBuild>
       <MaxHitPoints>180</MaxHitPoints>
       <Flammability>1.0</Flammability>
