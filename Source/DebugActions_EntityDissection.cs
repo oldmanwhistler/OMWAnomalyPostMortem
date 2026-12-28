@@ -4,7 +4,7 @@ using LudeonTK;
 using RimWorld;
 using Verse;
 
-namespace OMWAnomalyPostMortem
+namespace OMWEntityDissection
 {
     public static class DebugActions_EntityDissection
     {

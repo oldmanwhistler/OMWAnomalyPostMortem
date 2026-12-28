@@ -9,9 +9,9 @@ using UnityEngine;
 using Verse;
 using Verse.AI;
 
-namespace OMWAnomalyPostMortem
+namespace OMWEntityDissection
 {
-    public class OMWAutopsySettings : ModSettings
+    public class OMWEntityDissectionSettings : ModSettings
     {
         public bool debugLogging;
         private int selectedTab;
@@ -22,7 +22,7 @@ namespace OMWAnomalyPostMortem
             Scribe_Values.Look(ref debugLogging, "debugLogging", false);
         }
 
-        public void DoWindowContents(Rect inRect, OMWAnomalyPostMortemMod mod)
+        public void DoWindowContents(Rect inRect, OMWEntityDissectionMod mod)
         {
             Rect tabRow = new Rect(inRect.x, inRect.y, inRect.width, 34f);
             float tabWidth = (tabRow.width - 8f) / 2f;

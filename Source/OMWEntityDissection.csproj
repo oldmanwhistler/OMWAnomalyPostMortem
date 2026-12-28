@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <AssemblyName>OMWAnomalyPostMortem</AssemblyName>
-    <RootNamespace>OMWAnomalyPostMortem</RootNamespace>
+    <AssemblyName>OMWEntityDissection</AssemblyName>
+    <RootNamespace>OMWEntityDissection</RootNamespace>
     <OutputPath>..\Assemblies\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>

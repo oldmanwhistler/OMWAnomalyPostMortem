@@ -1,11 +1,12 @@
-# [OMW] The Autopsy of Jane Creepjoiner
+# [OMW] Entity Dissection
 
-For "ambient horror" Anomaly playthroughs. Adds a dissection spot and altar that dissects entities giving dark study, twisted meat and bioferrite.
+Adds entity dissection spot, altar and table that dissects entities giving dark study research, twisted meat and bioferrite.
 
 ## What You Get
 
-- `Entity autopsy rune` that unlocks without any anomalous research that can be used to perform dissection. Takes bills like the butcher spot.
-- `Entity autopsy altar` that unlocks with stonecutting that can be used to perform dissection. Takes bills like the butcher station. More efficient than just the rune.
+- `Entity dissection spot` that unlocks without any anomalous research that can be used to perform dissection. Takes bills like the butcher spot.
+- `Entity dissection altar` that unlocks with stonecutting that can be used to perform dissection. Takes bills like the butcher station. More efficient than just the rune.
+- `Entity dissection table` that unlocks with machining that can be used to perform dissection. Takes bills like the butcher station. More efficient than just the rune.
 
 ## Inspiration
 
@@ -13,20 +14,25 @@ Inspired by the "entity autopsy table" from Void Universe - DLC Collaboration. S
 
 I enjoy the cosmic horror genre, but if I have to build another holding platform then I'm going to go mad.
 
+This changes several things about Void Universe's implementation:
+
+- Does not require Odyssey.
+- Has workbenches for Neolithic and Medieval playthroughs/
+- Workbenches aren't gated behind anomalous research.
+- Workbenches advance dark study and also give bioferrite/twisted meat.
+
 ## Requirements
 
 - Anomaly DLC
-
-## Supported Mods
-
-These aren't required but they unlock additional content.
-
-- [Dlc collaboration - Void universe](https://steamcommunity.com/sharedfiles/filedetails/?id=3587277884) - unlocked the entity autopsy table which is more efficient than the altar.
 
 ## Technical Details
 
 - Safe to add to save. FIXME
 - Tested with [FIXME mods](FIXME).
+
+### Patches
+
+- [Dlc collaboration - Void universe](https://steamcommunity.com/sharedfiles/filedetails/?id=3587277884) - Their entity autopsy table will be disabled.
 
 ## Language Support
 
@@ -36,7 +42,7 @@ These aren't required but they unlock additional content.
 
 - [Changelog](FIXME)
 - [Steam](FIXME)
-- [GitHub](FIXME)
+- [GitHub](https://github.com/oldmanwhistler/OMWEntityDissection)
 - [AI Disclosure](FIXME)
 - [MIT License](FIXME)
 

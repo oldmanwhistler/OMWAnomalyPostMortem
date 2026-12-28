@@ -3,7 +3,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace OMWAnomalyPostMortem
+namespace OMWEntityDissection
 {
     public static class EntityDissectionCalculations
     {

@@ -1,17 +1,17 @@
 using UnityEngine;
 using Verse;
 
-namespace OMWAnomalyPostMortem
+namespace OMWEntityDissection
 {
-    public class OMWAnomalyPostMortemMod : Mod
+    public class OMWEntityDissectionMod : Mod
     {
-        private static OMWAnomalyPostMortemMod? instance;
-        private OMWAutopsySettings? settings;
+        private static OMWEntityDissectionMod? instance;
+        private OMWEntityDissectionSettings? settings;
 
-        public static OMWAnomalyPostMortemMod? Instance => instance;
-        public OMWAutopsySettings Settings => settings ??= GetSettings<OMWAutopsySettings>()!;
+        public static OMWEntityDissectionMod? Instance => instance;
+        public OMWEntityDissectionSettings Settings => settings ??= GetSettings<OMWEntityDissectionSettings>()!;
 
-        public OMWAnomalyPostMortemMod(ModContentPack content) : base(content)
+        public OMWEntityDissectionMod(ModContentPack content) : base(content)
         {
             instance = this;
         }

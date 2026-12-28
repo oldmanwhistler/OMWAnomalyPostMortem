@@ -3,7 +3,7 @@ using RimWorld;
 using Verse;
 using Verse.AI;
 
-namespace OMWAnomalyPostMortem
+namespace OMWEntityDissection
 {
     public class RecipeWorker_EntityDissection : RecipeWorker
     {
@@ -39,7 +39,7 @@ namespace OMWAnomalyPostMortem
                         efficiencyFactor: efficiencyFactor);
                     SpawnOutput(ThingDefOf.Bioferrite, bioferriteCount, billDoer);
 
-                    if (OMWAnomalyPostMortemMod.Instance?.Settings.debugLogging == true)
+                    if (OMWEntityDissectionMod.Instance?.Settings.debugLogging == true)
                     {
                         Log.Message("OMW_DissectDebugLog".Translate(
                             entity.def.LabelCap,

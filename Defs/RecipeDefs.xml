@@ -4,7 +4,7 @@
     <defName>OMW_DissectEntityCorpse</defName>
     <label>dissect entity corpse</label>
     <description>Dissect an entity corpse for anomaly knowledge and materials.</description>
-    <workerClass>OMWAnomalyPostMortem.RecipeWorker_EntityDissection</workerClass>
+    <workerClass>OMWEntityDissection.RecipeWorker_EntityDissection</workerClass>
     <jobString>Dissecting entity corpse.</jobString>
     <workAmount>450</workAmount>
     <workSpeedStat>EntityStudyRate</workSpeedStat>
