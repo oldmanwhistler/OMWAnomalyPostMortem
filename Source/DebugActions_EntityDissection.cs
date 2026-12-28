@@ -150,6 +150,9 @@ namespace OMWEntityDissection
                         continue;
 
                     pawn.Kill(null);
+                    // Some modded bosses refuse to die, so they are removed instead.
+                    if (!pawn.Dead && !pawn.Destroyed)
+                        pawn.Destroy();
                     killed++;
                 }
             }
