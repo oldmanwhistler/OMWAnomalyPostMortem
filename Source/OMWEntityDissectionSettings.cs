@@ -15,6 +15,8 @@ namespace OMWEntityDissection
     {
         public bool debugLogging;
 
+        private const float ButtonWidth = 230f;
+
         private static readonly Color BlockFill = new ColorInt(42, 43, 44).ToColor;
         private static readonly Color BlockOutline = new ColorInt(110, 110, 110).ToColor;
         private static readonly Color DangerOutline = new ColorInt(140, 74, 67).ToColor;
@@ -33,20 +35,18 @@ namespace OMWEntityDissection
         {
             bool oldLogging = debugLogging;
 
-            Rect logging = new Rect(inRect.x, inRect.y + 8f, inRect.width - 2f, 104f);
-            DrawBlock(logging, BlockOutline, "OMW_DebugLoggingLabel".Translate(), "OMW_DebugLoggingDescription".Translate());
-            Rect checkbox = new Rect(logging.xMax - 40f, logging.y + 40f, 24f, 24f);
+            float width = inRect.width - 2f;
+            Rect logging = DrawBlock(inRect.x, inRect.y + 8f, width, 24f, BlockOutline, "OMW_DebugLoggingLabel".Translate(), "OMW_DebugLoggingDescription".Translate());
+            Rect checkbox = BlockControl(logging, 24f, 24f);
             Widgets.DrawBoxSolidWithOutline(checkbox, CheckboxFill, CheckboxOutline);
             Widgets.Checkbox(checkbox.x + 2f, checkbox.y + 2f, ref debugLogging, 20f);
 
-            Rect analysis = new Rect(logging.x, logging.yMax + 12f, logging.width, logging.height);
-            DrawBlock(analysis, BlockOutline, "OMW_AnalysisHeading".Translate(), "OMW_ExportAnalysisDescription".Translate());
-            if (Widgets.ButtonText(BlockButton(analysis), "OMW_ExportAnalysisButton".Translate()))
+            Rect analysis = DrawBlock(inRect.x, logging.yMax + 12f, width, ButtonWidth, BlockOutline, "OMW_AnalysisHeading".Translate(), "OMW_ExportAnalysisDescription".Translate());
+            if (Widgets.ButtonText(BlockControl(analysis, ButtonWidth, 38f), "OMW_ExportAnalysisButton".Translate()))
                 ExportAnalysisToMarkdown();
 
-            Rect removal = new Rect(logging.x, analysis.yMax + 12f, logging.width, logging.height);
-            DrawBlock(removal, DangerOutline, "OMW_RemovalHeading".Translate(), "OMW_RemovalDescription".Translate());
-            if (DangerButton(BlockButton(removal), "OMW_PrepareRemovalButton".Translate()))
+            Rect removal = DrawBlock(inRect.x, analysis.yMax + 12f, width, ButtonWidth, DangerOutline, "OMW_RemovalHeading".Translate(), "OMW_RemovalDescription".Translate());
+            if (DangerButton(BlockControl(removal, ButtonWidth, 38f), "OMW_PrepareRemovalButton".Translate()))
             {
                 Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
                     "OMW_PrepareRemovalConfirm".Translate(),
@@ -59,18 +59,23 @@ namespace OMWEntityDissection
                 Mod.WriteSettings();
         }
 
-        private static void DrawBlock(Rect rect, Color outline, string heading, string description)
+        // The block grows with its text: the 1.7 options window leaves little width beside the control.
+        private static Rect DrawBlock(float x, float y, float width, float controlWidth, Color outline, string heading, string description)
         {
+            float textWidth = width - controlWidth - 48f;
+            Rect rect = new Rect(x, y, width, Mathf.Max(104f, Text.CalcHeight(description, textWidth) + 56f));
             Widgets.DrawBoxSolidWithOutline(rect, BlockFill, outline);
-            Widgets.Label(new Rect(rect.x + 16f, rect.y + 10f, 520f, 28f), $"<size=17><b>{heading}</b></size>");
+            Widgets.Label(new Rect(rect.x + 16f, rect.y + 10f, rect.width - 32f, 28f), $"<size=17><b>{heading}</b></size>");
             GUI.color = DescriptionColor;
-            Widgets.Label(new Rect(rect.x + 16f, rect.y + 44f, 520f, rect.height - 48f), description);
+            Widgets.Label(new Rect(rect.x + 16f, rect.y + 44f, textWidth, rect.height - 48f), description);
             GUI.color = Color.white;
+            return rect;
         }
 
-        private static Rect BlockButton(Rect block)
+        // Centred on the area below the heading, so it never covers the heading.
+        private static Rect BlockControl(Rect block, float width, float height)
         {
-            return new Rect(block.xMax - 276f, block.y + 33f, 260f, 38f);
+            return new Rect(block.xMax - width - 16f, block.y + (40f + block.height - height) / 2f, width, height);
         }
 
         private static bool DangerButton(Rect rect, string label)
@@ -135,7 +140,7 @@ namespace OMWEntityDissection
                 ("Dissection table", tableFactor)
             };
             foreach (ThingDef stuff in GenStuff.AllowedStuffsFor(altar))
-                benches.Add(($"Altar, {stuff.LabelAsStuff}", altar.GetStatValueAbstract(stat, stuff)));
+                benches.Add(($"Altar, {(stuff.stuffProps.categories.Contains(StuffCategoryDefOf.Stony) ? stuff.LabelAsStuff : stuff.label)}", altar.GetStatValueAbstract(stat, stuff)));
             foreach ((string name, float factor) in benches.OrderByDescending(bench => bench.factor).ThenBy(bench => bench.name))
                 markdown.AppendLine($"| {name} | {MarkdownNumber(factor)} |");
             markdown.AppendLine();
