@@ -18,6 +18,7 @@ namespace OMWEntityDissection
             }
 
             DiscoverEntities();
+            CompleteResearchAnalysis();
             RaiseHighestMonolithLevel();
             Messages.Message("OMW_RevealDone".Translate(), MessageTypeDefOf.PositiveEvent, historical: false);
         }
@@ -40,6 +41,23 @@ namespace OMWEntityDissection
                 if (def.entityCodexEntry != null)
                     entities.Add(def);
                 Find.HiddenItemsManager.SetDiscovered(def);
+            }
+        }
+
+        // Mods such as Anomalies Expected also hide an anomaly project until its research notes have been analysed.
+        private static void CompleteResearchAnalysis()
+        {
+            foreach (ResearchProjectDef project in DefDatabase<ResearchProjectDef>.AllDefs)
+            {
+                if (project.knowledgeCategory == null || project.requiredAnalyzed.NullOrEmpty())
+                    continue;
+
+                foreach (ThingDef analyzed in project.requiredAnalyzed)
+                {
+                    var comp = analyzed.GetCompProperties<CompProperties_CompAnalyzableUnlockResearch>();
+                    if (comp != null)
+                        Find.AnalysisManager.ForceCompleteAnalysisProgress(comp.analysisID);
+                }
             }
         }
 
