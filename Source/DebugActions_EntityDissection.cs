@@ -157,6 +157,13 @@ namespace OMWEntityDissection
                 }
             }
 
+            // A flyer whose pawn was killed in mid air has nothing to draw and errors every frame.
+            foreach (PawnFlyer flyer in map.listerThings.AllThings.OfType<PawnFlyer>().Where(flyer => flyer.FlyingPawn == null).ToList())
+            {
+                flyer.GetDirectlyHeldThings().TryDropAll(flyer.Position, map, ThingPlaceMode.Near);
+                flyer.Destroy();
+            }
+
             Log.Message($"[OMW Anomaly: Post Mortem] Killed {killed} entities.");
         }
 
