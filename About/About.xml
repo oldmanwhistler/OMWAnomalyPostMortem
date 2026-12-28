@@ -3,7 +3,18 @@
   <name>[OMW] Entity Dissection</name>
   <packageId>oldmanwhistler.EntityDissection</packageId>
   <author>oldmanwhistler</author>
-  <description>FIXME
+  <description>Adds entity dissection spot, altar and table that dissects entities giving dark study research, twisted meat and bioferrite. An alternative to "anomaly containment" to make interacting with Anomaly content take less focus than the rest of the game.
+
+The main reason was to reduce the space for interacting with Anomaly DLC to a 1x1 foot print on my gravship.
+
+[See it in action on YouTube](https://www.youtube.com/watch?v=ZTJuT-FCxbQ)
+
+## What You Get
+
+- `Entity dissection spot` that unlocks without any anomalous research that can be used to perform dissection. Takes bills like the butcher spot. Least efficient.
+- `Entity dissection altar` that unlocks with stonecutting that can be used to perform dissection. Takes bills like the butcher station. Material used [changes efficiency](https://github.com/oldmanwhistler/OMWEntityDissection/blob/main/Docs/EntityDissection.md).
+- `Entity dissection table` that unlocks with machining that can be used to perform dissection. Takes bills like the butcher station. Most efficient.
+- Mod settings menu that unlocks all entities for the current save.
 </description>
   <supportedVersions>
     <li>1.7</li>
