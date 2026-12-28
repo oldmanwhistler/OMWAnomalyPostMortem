@@ -135,7 +135,7 @@ namespace OMWEntityDissection
                 ("Dissection table", tableFactor)
             };
             foreach (ThingDef stuff in GenStuff.AllowedStuffsFor(altar))
-                benches.Add(($"Altar, {stuff.label}", altar.GetStatValueAbstract(stat, stuff)));
+                benches.Add(($"Altar, {stuff.LabelAsStuff}", altar.GetStatValueAbstract(stat, stuff)));
             foreach ((string name, float factor) in benches.OrderByDescending(bench => bench.factor).ThenBy(bench => bench.name))
                 markdown.AppendLine($"| {name} | {MarkdownNumber(factor)} |");
             markdown.AppendLine();
