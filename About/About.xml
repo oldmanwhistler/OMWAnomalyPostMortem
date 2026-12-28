@@ -28,5 +28,5 @@ The main reason was to reduce the space for interacting with Anomaly DLC to a 1x
   <loadAfter>
     <li>hailuan.voiduniverse</li>
   </loadAfter>
-  <modVersion>1.0.0</modVersion>
+  <modVersion>1.0.1</modVersion>
 </ModMetaData>
