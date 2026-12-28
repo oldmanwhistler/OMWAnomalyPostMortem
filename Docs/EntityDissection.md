@@ -63,12 +63,12 @@ The meat amount is the game's own butchering value. It starts at 140 x body size
 
 ## Worked example
 
-A pawn with 100% study efficiency and Intellectual 10 dissects a revenant on the table.
+A pawn with 100% study efficiency and Intellectual 10 dissects a chimera on the table.
 
     skill bonus = (10 - 5) / 25          = 0.2
     multiplier  = (1 + 0.2) x 1.5        = 1.8
-    study       = 3 / 4 x 1.8            = 1.35 advanced
-    bioferrite  = 1 x 4 x 1.8 = 7.2      = 7
+    study       = 1 / 4 x 1.8            = 0.45 advanced
+    bioferrite  = 2.15 x 1.5 x 1.8 = 5.81      = 6
 
 ## Entity values
 
@@ -85,10 +85,6 @@ A pawn with 100% study efficiency and Intellectual 10 dissects a revenant on the
 | Noctol | 1 | 3 | 1 | advanced |
 | Devourer | 4 | 1 | 2 | advanced |
 | Bulbfreak | 3.5 | 2 | 2.5 | advanced |
-| Nociosphere | 3.6 | 2 | 2.5 | advanced |
-| Fleshmass nucleus | 1 | 3 | 3 | advanced |
-| Revenant | 1 | 4 | 3 | advanced |
-| Metalhorror | 1 | 4 | 4 | advanced |
 | Dreadmeld | 5 | 1 | 0 | none |
 
 ## Results at Intellectual 5 and 100% study efficiency
@@ -108,8 +104,4 @@ Here the multiplier equals the bench factor. The altar column is a steel altar.
 | Noctol | 0.13 / 2 | 0.25 / 3 | 0.38 / 4 |
 | Devourer | 0.25 / 2 | 0.5 / 4 | 0.75 / 6 |
 | Bulbfreak | 0.31 / 4 | 0.63 / 7 | 0.94 / 10 |
-| Nociosphere | 0.31 / 4 | 0.63 / 7 | 0.94 / 11 |
-| Fleshmass nucleus | 0.38 / 2 | 0.75 / 3 | 1.13 / 4 |
-| Revenant | 0.38 / 2 | 0.75 / 4 | 1.13 / 6 |
-| Metalhorror | 0.5 / 2 | 1 / 4 | 1.5 / 6 |
 | Dreadmeld | 0 / 2 | 0 / 5 | 0 / 8 |
