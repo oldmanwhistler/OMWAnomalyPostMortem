@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Own stat: material factors on WorkTableEfficiencyFactor would also change butcher tables. -->
+  <StatDef>
+    <defName>OMW_DissectionEfficiency</defName>
+    <label>lorem amet aliquip</label>
+    <description>Lorem ipsum veniam ex exercitation et sed. Eiusmod id ut aute enim anim tempor eiusmod duis dolor. Laborum exercitation id cupidatat incididunt ullamco adipiscing ullamco velit ea enim. Adipiscing est ullamco proident dolor sunt. Ullamco.</description>
+    <category>Building</category>
+    <defaultBaseValue>1</defaultBaseValue>
+    <minValue>0.1</minValue>
+    <toStringStyle>PercentZero</toStringStyle>
+    <showIfUndefined>false</showIfUndefined>
+    <displayPriorityInCategory>3000</displayPriorityInCategory>
+  </StatDef>
+</Defs>

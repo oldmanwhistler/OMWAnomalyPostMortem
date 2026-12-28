@@ -18,7 +18,7 @@
     <fillPercent>0.5</fillPercent>
     <useHitPoints>true</useHitPoints>
     <statBases>
-      <WorkTableEfficiencyFactor>1.0</WorkTableEfficiencyFactor>
+      <OMW_DissectionEfficiency>1.0</OMW_DissectionEfficiency>
       <WorkToBuild>2000</WorkToBuild>
       <MaxHitPoints>180</MaxHitPoints>
       <Flammability>1.0</Flammability>

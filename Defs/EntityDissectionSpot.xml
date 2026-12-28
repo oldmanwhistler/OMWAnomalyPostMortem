@@ -17,7 +17,7 @@
     <useHitPoints>false</useHitPoints>
     <statBases>
       <WorkToBuild>0</WorkToBuild>
-      <WorkTableEfficiencyFactor>0.7</WorkTableEfficiencyFactor>
+      <OMW_DissectionEfficiency>0.5</OMW_DissectionEfficiency>
     </statBases>
     <size>(1,1)</size>
     <designationCategory>Anomaly</designationCategory>

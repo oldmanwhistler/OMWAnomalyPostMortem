@@ -10,7 +10,7 @@
     <workSpeedStat>EntityStudyRate</workSpeedStat>
     <workSkill>Intellectual</workSkill>
     <efficiencyStat>StudyEfficiency</efficiencyStat>
-    <workTableEfficiencyStat>WorkTableEfficiencyFactor</workTableEfficiencyStat>
+    <workTableEfficiencyStat>OMW_DissectionEfficiency</workTableEfficiencyStat>
     <effectWorking>ButcherFlesh</effectWorking>
     <soundWorking>Recipe_ButcherCorpseFlesh</soundWorking>
     <interruptIfIngredientIsRotting>true</interruptIfIngredientIsRotting>

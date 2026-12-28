@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Bioferrite"]/stuffProps/statFactors</xpath>
+    <value><OMW_DissectionEfficiency>1.5</OMW_DissectionEfficiency></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Plasteel"]/stuffProps/statFactors</xpath>
+    <value><OMW_DissectionEfficiency>1.3</OMW_DissectionEfficiency></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Silver"]/stuffProps/statFactors</xpath>
+    <value><OMW_DissectionEfficiency>1.2</OMW_DissectionEfficiency></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Gold"]/stuffProps/statFactors</xpath>
+    <value><OMW_DissectionEfficiency>1.15</OMW_DissectionEfficiency></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Jade"]/stuffProps/statFactors</xpath>
+    <value><OMW_DissectionEfficiency>1.1</OMW_DissectionEfficiency></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Steel"]/stuffProps/statFactors</xpath>
+    <value><OMW_DissectionEfficiency>1.0</OMW_DissectionEfficiency></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Uranium"]/stuffProps/statFactors</xpath>
+    <value><OMW_DissectionEfficiency>0.9</OMW_DissectionEfficiency></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="BlocksGranite"]/stuffProps/statFactors</xpath>
+    <value><OMW_DissectionEfficiency>0.85</OMW_DissectionEfficiency></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="BlocksSlate"]/stuffProps/statFactors</xpath>
+    <value><OMW_DissectionEfficiency>0.8</OMW_DissectionEfficiency></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="BlocksMarble"]/stuffProps/statFactors</xpath>
+    <value><OMW_DissectionEfficiency>0.7</OMW_DissectionEfficiency></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="BlocksLimestone"]/stuffProps/statFactors</xpath>
+    <value><OMW_DissectionEfficiency>0.65</OMW_DissectionEfficiency></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="BlocksSandstone"]/stuffProps/statFactors</xpath>
+    <value><OMW_DissectionEfficiency>0.6</OMW_DissectionEfficiency></value>
+  </Operation>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Odyssey</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="Obsidian"]/stuffProps/statFactors</xpath>
+          <value><OMW_DissectionEfficiency>1.35</OMW_DissectionEfficiency></value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="BlocksVacstone"]/stuffProps/statFactors</xpath>
+          <value><OMW_DissectionEfficiency>0.75</OMW_DissectionEfficiency></value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

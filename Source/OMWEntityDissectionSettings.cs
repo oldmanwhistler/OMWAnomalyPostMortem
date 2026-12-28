@@ -97,10 +97,8 @@ namespace OMWEntityDissection
             StringBuilder markdown = new StringBuilder();
             markdown.AppendLine("# Entity Dissection");
             markdown.AppendLine();
-            markdown.AppendLine("This table shows the calculated values for each entity that can be dissected at the Entity Dissection Spot / Circle / Table.");
-            markdown.AppendLine("- Entity Dissection Spot has an efficiency factor of 0.7.");
-            markdown.AppendLine("- Entity Dissection Circle has an efficiency factor of 1.0.");
-            markdown.AppendLine("- Entity Dissection Table has an efficiency factor of 1.3.");
+            markdown.AppendLine("This table shows the calculated values for each entity that can be dissected.");
+            AppendBenchEfficiencies(markdown);
             markdown.AppendLine();            
             markdown.AppendLine($"- Body size is taken from the entity's race baseBodySize.");
             markdown.AppendLine($"- Bioferrite density is taken from the entity's CompProperties");
@@ -146,6 +144,23 @@ namespace OMWEntityDissection
             {
                 Log.Error($"[OMW Anomaly: Post Mortem] Failed to export entity analysis Markdown to '{path}': {ex}");
                 Messages.Message("OMW_ExportAnalysisFailed".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            }
+        }
+
+        private static void AppendBenchEfficiencies(StringBuilder markdown)
+        {
+            StatDef stat = DefDatabase<StatDef>.GetNamed("OMW_DissectionEfficiency");
+            foreach (ThingDef bench in DefDatabase<RecipeDef>.GetNamed("OMW_DissectEntityCorpse").AllRecipeUsers)
+            {
+                if (!bench.MadeFromStuff)
+                {
+                    markdown.AppendLine($"- {bench.LabelCap} has an efficiency factor of {MarkdownNumber(bench.GetStatValueAbstract(stat))}.");
+                    continue;
+                }
+
+                markdown.AppendLine($"- {bench.LabelCap} has an efficiency factor set by its material:");
+                foreach (ThingDef stuff in GenStuff.AllowedStuffsFor(bench).OrderByDescending(stuff => bench.GetStatValueAbstract(stat, stuff)))
+                    markdown.AppendLine($"  - {stuff.LabelCap}: {MarkdownNumber(bench.GetStatValueAbstract(stat, stuff))}");
             }
         }
 
