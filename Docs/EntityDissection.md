@@ -1,295 +1,113 @@
-# Entity Dissection
+# Entity Dissection: the maths
 
-## Bulbfreak
+One dissection destroys the corpse and gives anomaly study, bioferrite and meat.
 
-- Body size: 3.5
-- Bioferrite density: 2
-- Bioferrite per day: 7
-- Study type: Advanced
-- Total anomaly study: 2.5
-- Study per day: 0.25
+## 1. Bench factor
 
-| Efficiency | Dark Study | Bioferrite |
-| ---: | ---: | ---: |
-0.2 | 0.63 | 3 |
-0.4 | 0.63 | 6 |
-0.6 | 0.63 | 9 |
-0.8 | 0.63 | 12 |
-1 | 0.63 | 15 |
-1.2 | 0.63 | 18 |
-1.4 | 0.63 | 21 |
-1.6 | 0.63 | 24 |
-1.8 | 0.63 | 26 |
+| Bench or altar material | Factor |
+| :--- | ---: |
+| Dissection spot | 0.5 |
+| Dissection table | 1.5 |
+| Altar, bioferrite | 1.5 |
+| Altar, obsidian | 1.35 |
+| Altar, plasteel | 1.3 |
+| Altar, silver | 1.2 |
+| Altar, gold | 1.15 |
+| Altar, jade | 1.1 |
+| Altar, steel | 1 |
+| Altar, uranium | 0.9 |
+| Altar, granite | 0.85 |
+| Altar, slate | 0.8 |
+| Altar, vacstone | 0.75 |
+| Altar, marble | 0.7 |
+| Altar, limestone | 0.65 |
+| Altar, sandstone | 0.6 |
 
-## Chimera
+An altar made of any other material has a factor of 1.
 
-- Body size: 2.15
-- Bioferrite density: 1.5
-- Bioferrite per day: 3.23
-- Study type: Advanced
-- Total anomaly study: 1
-- Study per day: 0.1
+## 2. Skill bonus
 
-| Efficiency | Dark Study | Bioferrite |
-| ---: | ---: | ---: | ---: |
-0.2 | 0.25 | 1 |
-0.4 | 0.25 | 3 |
-0.6 | 0.25 | 4 |
-0.8 | 0.25 | 5 |
-1 | 0.25 | 7 |
-1.2 | 0.25 | 8 |
-1.4 | 0.25 | 9 |
-1.6 | 0.25 | 11 |
-1.8 | 0.25 | 12 |
+    skill bonus = (Intellectual level - 5) / 25
 
-## Devourer
+| Intellectual | 0 | 5 | 10 | 15 | 20 | 30 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Skill bonus | -0.2 | 0 | +0.2 | +0.4 | +0.6 | +1 |
 
-- Body size: 4
-- Bioferrite density: 1
-- Bioferrite per day: 4
-- Study type: Advanced
-- Total anomaly study: 2
-- Study per day: 0.2
+Levels above 30 count as 30.
 
-| Efficiency | Dark Study | Bioferrite |
-| ---: | ---: | ---: | ---: |
-0.2 | 0.5 | 2 |
-0.4 | 0.5 | 3 |
-0.6 | 0.5 | 5 |
-0.8 | 0.5 | 7 |
-1 | 0.5 | 8 |
-1.2 | 0.5 | 10 |
-1.4 | 0.5 | 12 |
-1.6 | 0.5 | 13 |
-1.8 | 0.5 | 15 |
+## 3. Multiplier for study and bioferrite
 
-## Dreadmeld
+    multiplier = (study efficiency + skill bonus) x bench factor
 
-- Body size: 5
-- Bioferrite density: 1
-- Bioferrite per day: 5
-- Study type: -
-- Total anomaly study: 0
-- Study per day: 0
+Study efficiency is the pawn's own stat (100% = 1). If the part in brackets falls below 0, it counts as 0.
 
-| Efficiency | Dark Study | Bioferrite |
-| ---: | ---: | ---: | ---: |
-0.2 | 0 | 2 |
-0.4 | 0 | 4 |
-0.6 | 0 | 6 |
-0.8 | 0 | 8 |
-1 | 0 | 10 |
-1.2 | 0 | 13 |
-1.4 | 0 | 15 |
-1.6 | 0 | 17 |
-1.8 | 0 | 19 |
+## 4. Anomaly study
 
-## Fingerspike
+    study = entity's total anomaly study / 4 x multiplier
 
-- Body size: 0.6
-- Bioferrite density: 2
-- Bioferrite per day: 1.2
-- Study type: Basic
-- Total anomaly study: 1
-- Study per day: 0.1
+The study goes to the entity's study type (basic or advanced). An entity with no study type gives none.
 
-| Efficiency | Dark Study | Bioferrite |
-| ---: | ---: | ---: | ---: |
-0.2 | 0.25 | 1 |
-0.4 | 0.25 | 1 |
-0.6 | 0.25 | 2 |
-0.8 | 0.25 | 2 |
-1 | 0.25 | 3 |
-1.2 | 0.25 | 3 |
-1.4 | 0.25 | 4 |
-1.6 | 0.25 | 4 |
-1.8 | 0.25 | 5 |
+## 5. Bioferrite
 
-## Fleshmass nucleus
+    bioferrite = body size x bioferrite density x multiplier
 
-- Body size: 1
-- Bioferrite density: 3
-- Bioferrite per day: 3
-- Study type: Advanced
-- Total anomaly study: 3
-- Study per day: 0.3
+The result is rounded to the nearest whole number. An exact half goes to the even number (10.5 gives 10, 11.5 gives 12).
 
-| Efficiency | Dark Study | Bioferrite |
-| ---: | ---: | ---: | ---: |
-0.2 | 0.75 | 1 |
-0.4 | 0.75 | 3 |
-0.6 | 0.75 | 4 |
-0.8 | 0.75 | 5 |
-1 | 0.75 | 6 |
-1.2 | 0.75 | 8 |
-1.4 | 0.75 | 9 |
-1.6 | 0.75 | 10 |
-1.8 | 0.75 | 11 |
+`body size x bioferrite density` is also what the entity gives a bioferrite extractor per day.
 
-## Gorehulk
+## 6. Meat
 
-- Body size: 2
-- Bioferrite density: 1.5
-- Bioferrite per day: 3
-- Study type: Basic
-- Total anomaly study: 2
-- Study per day: 0.2
+    meat = the corpse's meat amount x study efficiency x bench factor
 
-| Efficiency | Dark Study | Bioferrite |
-| ---: | ---: | ---: | ---: |
-0.2 | 0.5 | 1 |
-0.4 | 0.5 | 3 |
-0.6 | 0.5 | 4 |
-0.8 | 0.5 | 5 |
-1 | 0.5 | 6 |
-1.2 | 0.5 | 8 |
-1.4 | 0.5 | 9 |
-1.6 | 0.5 | 10 |
-1.8 | 0.5 | 11 |
+Intellectual does not change meat. The fraction left over is the chance of one more.
 
-## Metalhorror
+The meat amount is the game's own butchering value. It starts at 140 x body size and drops for missing body parts, malnutrition, harder difficulties and unhealed wounds (x 0.66). The game also raises amounts below 40.
 
-- Body size: 1
-- Bioferrite density: 4
-- Bioferrite per day: 4
-- Study type: Advanced
-- Total anomaly study: 4
-- Study per day: 0.4
+## Worked example
 
-| Efficiency | Dark Study | Bioferrite |
-| ---: | ---: | ---: | ---: |
-0.2 | 1 | 2 |
-0.4 | 1 | 3 |
-0.6 | 1 | 5 |
-0.8 | 1 | 7 |
-1 | 1 | 8 |
-1.2 | 1 | 10 |
-1.4 | 1 | 12 |
-1.6 | 1 | 13 |
-1.8 | 1 | 15 |
+A pawn with 100% study efficiency and Intellectual 10 dissects a revenant on the table.
 
-## Nociosphere
+    skill bonus = (10 - 5) / 25          = 0.2
+    multiplier  = (1 + 0.2) x 1.5        = 1.8
+    study       = 3 / 4 x 1.8            = 1.35 advanced
+    bioferrite  = 1 x 4 x 1.8 = 7.2      = 7
 
-- Body size: 3.6
-- Bioferrite density: 2
-- Bioferrite per day: 7.2
-- Study type: Advanced
-- Total anomaly study: 2.5
-- Study per day: 0.25
+## Entity values
 
-| Efficiency | Dark Study | Bioferrite |
-| ---: | ---: | ---: | ---: |
-0.2 | 0.63 | 3 |
-0.4 | 0.63 | 6 |
-0.6 | 0.63 | 9 |
-0.8 | 0.63 | 12 |
-1 | 0.63 | 15 |
-1.2 | 0.63 | 18 |
-1.4 | 0.63 | 21 |
-1.6 | 0.63 | 24 |
-1.8 | 0.63 | 27 |
+| Entity | Body size | Bioferrite density | Total study | Study type |
+| :--- | ---: | ---: | ---: | :--- |
+| Bulbfreak | 3.5 | 2 | 2.5 | advanced |
+| Chimera | 2.15 | 1.5 | 1 | advanced |
+| Devourer | 4 | 1 | 2 | advanced |
+| Dreadmeld | 5 | 1 | 0 | none |
+| Fingerspike | 0.6 | 2 | 1 | basic |
+| Fleshmass nucleus | 1 | 3 | 3 | advanced |
+| Gorehulk | 2 | 1.5 | 2 | basic |
+| Metalhorror | 1 | 4 | 4 | advanced |
+| Nociosphere | 3.6 | 2 | 2.5 | advanced |
+| Noctol | 1 | 3 | 1 | advanced |
+| Revenant | 1 | 4 | 3 | advanced |
+| Sightstealer | 0.8 | 2 | 1.5 | basic |
+| Toughspike | 1 | 2 | 2 | basic |
+| Trispike | 1 | 2 | 2 | basic |
 
-## Noctol
+## Results at Intellectual 5 and 100% study efficiency
 
-- Body size: 1
-- Bioferrite density: 3
-- Bioferrite per day: 3
-- Study type: Advanced
-- Total anomaly study: 1
-- Study per day: 0.1
+Here the multiplier equals the bench factor.
 
-| Efficiency | Dark Study | Bioferrite |
-| ---: | ---: | ---: | ---: |
-0.2 | 0.25 | 1 |
-0.4 | 0.25 | 3 |
-0.6 | 0.25 | 4 |
-0.8 | 0.25 | 5 |
-1 | 0.25 | 6 |
-1.2 | 0.25 | 8 |
-1.4 | 0.25 | 9 |
-1.6 | 0.25 | 10 |
-1.8 | 0.25 | 11 |
-
-## Revenant
-
-- Body size: 1
-- Bioferrite density: 4
-- Bioferrite per day: 4
-- Study type: Advanced
-- Total anomaly study: 3
-- Study per day: 0.3
-
-| Efficiency | Dark Study | Bioferrite |
-| ---: | ---: | ---: | ---: |
-0.2 | 0.75 | 2 |
-0.4 | 0.75 | 3 |
-0.6 | 0.75 | 5 |
-0.8 | 0.75 | 7 |
-1 | 0.75 | 8 |
-1.2 | 0.75 | 10 |
-1.4 | 0.75 | 12 |
-1.6 | 0.75 | 13 |
-1.8 | 0.75 | 15 |
-
-## Sightstealer
-
-- Body size: 0.8
-- Bioferrite density: 2
-- Bioferrite per day: 1.6
-- Study type: Basic
-- Total anomaly study: 1.5
-- Study per day: 0.15
-
-| Efficiency | Dark Study | Bioferrite |
-| ---: | ---: | ---: | ---: |
-0.2 | 0.38 | 1 |
-0.4 | 0.38 | 1 |
-0.6 | 0.38 | 2 |
-0.8 | 0.38 | 3 |
-1 | 0.38 | 3 |
-1.2 | 0.38 | 4 |
-1.4 | 0.38 | 5 |
-1.6 | 0.38 | 5 |
-1.8 | 0.38 | 6 |
-
-## Toughspike
-
-- Body size: 1
-- Bioferrite density: 2
-- Bioferrite per day: 2
-- Study type: Basic
-- Total anomaly study: 2
-- Study per day: 0.2
-
-| Efficiency | Dark Study | Bioferrite |
-| ---: | ---: | ---: | ---: |
-0.2 | 0.5 | 1 |
-0.4 | 0.5 | 2 |
-0.6 | 0.5 | 3 |
-0.8 | 0.5 | 3 |
-1 | 0.5 | 4 |
-1.2 | 0.5 | 5 |
-1.4 | 0.5 | 6 |
-1.6 | 0.5 | 7 |
-1.8 | 0.5 | 8 |
-
-## Trispike
-
-- Body size: 1
-- Bioferrite density: 2
-- Bioferrite per day: 2
-- Study type: Basic
-- Total anomaly study: 2
-- Study per day: 0.2
-
-| Efficiency | Dark Study | Bioferrite |
-| ---: | ---: | ---: | ---: |
-0.2 | 0.5 | 1 |
-0.4 | 0.5 | 2 |
-0.6 | 0.5 | 3 |
-0.8 | 0.5 | 3 |
-1 | 0.5 | 4 |
-1.2 | 0.5 | 5 |
-1.4 | 0.5 | 6 |
-1.6 | 0.5 | 7 |
-1.8 | 0.5 | 8 |
+| Entity | Study: spot | Study: factor 1 | Study: table | Bioferrite: spot | Bioferrite: factor 1 | Bioferrite: table |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bulbfreak | 0.31 | 0.63 | 0.94 | 4 | 7 | 10 |
+| Chimera | 0.13 | 0.25 | 0.38 | 2 | 3 | 5 |
+| Devourer | 0.25 | 0.5 | 0.75 | 2 | 4 | 6 |
+| Dreadmeld | 0 | 0 | 0 | 2 | 5 | 8 |
+| Fingerspike | 0.13 | 0.25 | 0.38 | 1 | 1 | 2 |
+| Fleshmass nucleus | 0.38 | 0.75 | 1.13 | 2 | 3 | 4 |
+| Gorehulk | 0.25 | 0.5 | 0.75 | 2 | 3 | 4 |
+| Metalhorror | 0.5 | 1 | 1.5 | 2 | 4 | 6 |
+| Nociosphere | 0.31 | 0.63 | 0.94 | 4 | 7 | 11 |
+| Noctol | 0.13 | 0.25 | 0.38 | 2 | 3 | 4 |
+| Revenant | 0.38 | 0.75 | 1.13 | 2 | 4 | 6 |
+| Sightstealer | 0.19 | 0.38 | 0.56 | 1 | 2 | 2 |
+| Toughspike | 0.25 | 0.5 | 0.75 | 1 | 2 | 3 |
+| Trispike | 0.25 | 0.5 | 0.75 | 1 | 2 | 3 |
