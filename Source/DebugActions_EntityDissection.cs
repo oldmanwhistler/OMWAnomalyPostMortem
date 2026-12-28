@@ -153,6 +153,14 @@ namespace OMWEntityDissection
                     if (pawn.Dead || pawn.Destroyed)
                         continue;
 
+                    // A skyfaller emptied of its pawn can error every tick, so it goes with the pawn.
+                    if (pawn.SpawnedParentOrMe is Skyfaller skyfaller)
+                    {
+                        skyfaller.Destroy();
+                        killed++;
+                        continue;
+                    }
+
                     // Modded death effects expect a cell, which a pawn hidden off the map does not have.
                     if (pawn.Spawned || pawn.ParentHolder is Building_HoldingPlatform)
                         pawn.Kill(null);
