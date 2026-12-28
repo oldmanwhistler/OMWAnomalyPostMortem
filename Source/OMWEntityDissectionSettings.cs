@@ -14,7 +14,14 @@ namespace OMWEntityDissection
     public class OMWEntityDissectionSettings : ModSettings
     {
         public bool debugLogging;
-        private int selectedTab;
+
+        private static readonly Color BlockFill = new ColorInt(42, 43, 44).ToColor;
+        private static readonly Color BlockOutline = new ColorInt(110, 110, 110).ToColor;
+        private static readonly Color DangerOutline = new ColorInt(140, 74, 67).ToColor;
+        private static readonly Color DangerTint = new Color(1f, 0.45f, 0.45f);
+        private static readonly Color DescriptionColor = new ColorInt(180, 183, 186).ToColor;
+        private static readonly Color CheckboxFill = new ColorInt(27, 29, 31).ToColor;
+        private static readonly Color CheckboxOutline = new ColorInt(138, 138, 138).ToColor;
 
         public override void ExposeData()
         {
@@ -22,25 +29,24 @@ namespace OMWEntityDissection
             Scribe_Values.Look(ref debugLogging, "debugLogging", false);
         }
 
-        public void DoWindowContents(Rect inRect, OMWEntityDissectionMod mod)
-        {
-            Rect tabRow = new Rect(inRect.x, inRect.y, inRect.width, 34f);
-            float tabWidth = (tabRow.width - 8f) / 2f;
-            if (Widgets.ButtonText(new Rect(tabRow.x, tabRow.y, tabWidth, tabRow.height), "OMW_ControlsTab".Translate(), selectedTab == 0))
-                selectedTab = 0;  
-            Rect content = new Rect(inRect.x, tabRow.yMax + 12f, inRect.width, inRect.height - tabRow.height - 12f);
-            if (selectedTab == 0)
-                DrawControls(content);
-        }
-
-        private void DrawControls(Rect rect)
+        public void DoWindowContents(Rect inRect)
         {
             bool oldLogging = debugLogging;
-            Widgets.CheckboxLabeled(new Rect(rect.x, rect.y, rect.width, 30f), "OMW_DebugLoggingLabel".Translate(), ref debugLogging);
-            TooltipHandler.TipRegion(new Rect(rect.x, rect.y, rect.width, 30f), "OMW_DebugLoggingDescription".Translate());
 
-            Rect buttonRect = new Rect(rect.x, rect.y + 48f, Mathf.Min(300f, rect.width), 36f);
-            if (Widgets.ButtonText(buttonRect, "OMW_PrepareRemovalButton".Translate()))
+            Rect logging = new Rect(inRect.x, inRect.y + 8f, inRect.width - 2f, 104f);
+            DrawBlock(logging, BlockOutline, "OMW_DebugLoggingLabel".Translate(), "OMW_DebugLoggingDescription".Translate());
+            Rect checkbox = new Rect(logging.xMax - 40f, logging.y + 40f, 24f, 24f);
+            Widgets.DrawBoxSolidWithOutline(checkbox, CheckboxFill, CheckboxOutline);
+            Widgets.Checkbox(checkbox.x + 2f, checkbox.y + 2f, ref debugLogging, 20f);
+
+            Rect analysis = new Rect(logging.x, logging.yMax + 12f, logging.width, logging.height);
+            DrawBlock(analysis, BlockOutline, "OMW_AnalysisHeading".Translate(), "OMW_ExportAnalysisDescription".Translate());
+            if (Widgets.ButtonText(BlockButton(analysis), "OMW_ExportAnalysisButton".Translate()))
+                ExportAnalysisToMarkdown();
+
+            Rect removal = new Rect(logging.x, analysis.yMax + 12f, logging.width, logging.height);
+            DrawBlock(removal, DangerOutline, "OMW_RemovalHeading".Translate(), "OMW_RemovalDescription".Translate());
+            if (DangerButton(BlockButton(removal), "OMW_PrepareRemovalButton".Translate()))
             {
                 Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
                     "OMW_PrepareRemovalConfirm".Translate(),
@@ -49,12 +55,34 @@ namespace OMWEntityDissection
                     title: "OMW_PrepareRemovalButton".Translate()));
             }
 
-            Rect exportButtonRect = new Rect(rect.x, buttonRect.yMax + 12f, Mathf.Min(300f, rect.width), 36f);
-            if (Widgets.ButtonText(exportButtonRect, "OMW_ExportAnalysisButton".Translate()))
-                ExportAnalysisToMarkdown();
-
             if (oldLogging != debugLogging)
                 Mod.WriteSettings();
+        }
+
+        private static void DrawBlock(Rect rect, Color outline, string heading, string description)
+        {
+            Widgets.DrawBoxSolidWithOutline(rect, BlockFill, outline);
+            Widgets.Label(new Rect(rect.x + 16f, rect.y + 10f, 520f, 28f), $"<size=17><b>{heading}</b></size>");
+            GUI.color = DescriptionColor;
+            Widgets.Label(new Rect(rect.x + 16f, rect.y + 44f, 520f, rect.height - 48f), description);
+            GUI.color = Color.white;
+        }
+
+        private static Rect BlockButton(Rect block)
+        {
+            return new Rect(block.xMax - 276f, block.y + 33f, 260f, 38f);
+        }
+
+        private static bool DangerButton(Rect rect, string label)
+        {
+            // Tinting a labelled button would tint the label too.
+            GUI.color = DangerTint;
+            bool clicked = Widgets.ButtonText(rect, "");
+            GUI.color = Color.white;
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Widgets.Label(rect, label);
+            Text.Anchor = TextAnchor.UpperLeft;
+            return clicked;
         }
 
         private void ExportAnalysisToMarkdown()
@@ -138,6 +166,19 @@ namespace OMWEntityDissection
                 .ToList();
         }
 
+        private static bool IsDissectionBench(Thing thing)
+        {
+            // A packed up bench goes with the minified thing around it.
+            if (thing.ParentHolder is MinifiedThing)
+                return false;
+
+            // Blueprints and frames name the bench in entityDefToBuild.
+            string defName = thing.def.entityDefToBuild?.defName ?? thing.GetInnerIfMinified().def.defName;
+            return defName == "OMW_EntityDissectionSpot"
+                || defName == "OMW_EntityDissectionAltar"
+                || defName == "OMW_EntityDissectionTable";
+        }
+
         private static KnowledgeCategoryDef? EntityKnowledgeCategory(ThingDef entity)
         {
             CompProperties_Studiable comp = entity.GetCompProperties<CompProperties_Studiable>();
@@ -150,26 +191,28 @@ namespace OMWEntityDissection
 
         private static void PrepareForRemoval()
         {
-            ThingDef circleDef = DefDatabase<ThingDef>.GetNamedSilentFail("OMW_EntityDissectionAltar");
-            if (circleDef == null)
+            // The settings window also opens from the main menu, where there are no maps.
+            if (Current.Game == null)
                 return;
 
             foreach (Map map in Find.Maps.ToList())
             {
-                List<Thing> circles = new List<Thing>(map.listerThings.ThingsOfDef(circleDef));
-                foreach (Thing circle in circles)
+                List<Thing> things = new List<Thing>();
+                ThingOwnerUtility.GetAllThingsRecursively(map, ThingRequest.ForGroup(ThingRequestGroup.Everything), things);
+                foreach (Thing thing in things.Where(IsDissectionBench).ToList())
                 {
                     foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned.ToList())
                     {
                         Pawn_JobTracker? jobs = pawn.jobs;
                         Job? job = jobs?.curJob;
-                        if (jobs != null && job?.def == JobDefOf.DoBill && job.GetTarget(TargetIndex.B).Thing == circle)
+                        if (jobs != null && job?.def == JobDefOf.DoBill && job.GetTarget(TargetIndex.A).Thing == thing)
                         {
                             jobs.ClearQueuedJobs();
                             jobs.EndCurrentJob(JobCondition.InterruptForced, startNewJob: false);
                         }
                     }
-                    circle.Destroy(DestroyMode.Vanish);
+                    if (!thing.Destroyed)
+                        thing.Destroy(DestroyMode.Vanish);
                 }
             }
             Messages.Message("OMW_PrepareRemovalDone".Translate(), MessageTypeDefOf.PositiveEvent);

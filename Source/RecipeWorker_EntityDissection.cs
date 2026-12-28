@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -18,6 +19,18 @@ namespace OMWEntityDissection
             Job? currentJob = billDoer.jobs?.curDriver?.job;
             StatDef? efficiencyStat = currentJob?.RecipeDef?.efficiencyStat;
             float efficiencyFactor = efficiencyStat == null ? 1f : billDoer.GetStatValue(efficiencyStat);
+
+            if (billDoer.skills != null)
+            {
+                // Clamped to 30 for mods that lift the vanilla skill cap of 20.
+                int intellect = Mathf.Clamp(billDoer.skills.GetSkill(SkillDefOf.Intellectual).Level, 0, 30);
+                efficiencyFactor = Mathf.Max(0f, efficiencyFactor + (intellect - 5) / 25f);
+            }
+
+            // Vanilla applies the bench factor to butchery products only, not to what this worker makes.
+            StatDef? benchStat = currentJob?.RecipeDef?.workTableEfficiencyStat;
+            if (benchStat != null && currentJob?.bill?.billStack?.billGiver is Building_WorkTable bench)
+                efficiencyFactor *= bench.GetStatValue(benchStat);
 
             foreach (Thing ingredient in GenList.ListFullCopy<Thing>(ingredients))
             {

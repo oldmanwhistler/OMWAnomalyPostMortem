@@ -23,7 +23,7 @@ namespace OMWEntityDissection
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
-            Settings.DoWindowContents(inRect, this);
+            Settings.DoWindowContents(inRect);
         }
 
         public override void WriteSettings()

@@ -17,4 +17,5 @@
   <loadAfter>
     <li>hailuan.voiduniverse</li>
   </loadAfter>
+  <modVersion>1.0.0</modVersion>
 </ModMetaData>
