@@ -94,50 +94,12 @@ namespace OMWEntityDissection
                 return;
             }
 
-            StringBuilder markdown = new StringBuilder();
-            markdown.AppendLine("# Entity Dissection");
-            markdown.AppendLine();
-            markdown.AppendLine("This table shows the calculated values for each entity that can be dissected.");
-            AppendBenchEfficiencies(markdown);
-            markdown.AppendLine();            
-            markdown.AppendLine($"- Body size is taken from the entity's race baseBodySize.");
-            markdown.AppendLine($"- Bioferrite density is taken from the entity's CompProperties");
-            markdown.AppendLine(
-                $"- Bioferrite per day is calculated as body size * bioferrite density (matches Bioferrite extractor).");
-            markdown.AppendLine($"- Total anomaly study is taken from the entity's CompProperties.");
-            markdown.AppendLine($"- Study per day is the amount of dark knowledge gained per day of holding -- which is just total anomaly study / 5.");
-            foreach (ThingDef entity in entities)
-            {
-                float bodySize = entity.race?.baseBodySize ?? 1f;
-                CompProperties_ProducesBioferrite? bioferriteComp = entity.GetCompProperties<CompProperties_ProducesBioferrite>();
-                float bioferriteDensity = bioferriteComp?.bioferriteDensity ?? 1f;
-                float totalStudy = EntityDissectionCalculations.TotalStudyAmount(entity.defName);
-                KnowledgeCategoryDef? studyCategory = EntityKnowledgeCategory(entity);
-
-                markdown.AppendLine();
-                markdown.AppendLine($"## {entity.LabelCap}");
-                markdown.AppendLine();
-                markdown.AppendLine($"- Body size: {MarkdownNumber(bodySize)}");
-                markdown.AppendLine($"- Bioferrite density: {MarkdownNumber(bioferriteDensity)}");
-                markdown.AppendLine($"- Bioferrite per day: {MarkdownNumber(bioferriteDensity * bodySize)}");
-                markdown.AppendLine($"- Study type: {studyCategory?.LabelCap.ToString() ?? "-"}");
-                markdown.AppendLine($"- Total anomaly study: {MarkdownNumber(totalStudy)}");
-                markdown.AppendLine();
-                markdown.AppendLine("| Efficiency | Dark Study | Bioferrite |");
-                markdown.AppendLine("| ---: | ---: | ---: |");
-
-                for (float efficiencyFactor = 0.2f; efficiencyFactor <= 2.0f; efficiencyFactor += 0.2f)
-                {
-                    float study = EntityDissectionCalculations.StudyAmount(entity.defName);
-                    int bioferrite = EntityDissectionCalculations.BioferriteCount(entity.defName, efficiencyFactor);
-                    markdown.AppendLine($"{MarkdownNumber(efficiencyFactor)} | {MarkdownNumber(study)} | {bioferrite} |");
-                }
-            }
+            string markdown = BuildAnalysisMarkdown(entities);
 
             string path = Path.Combine(GenFilePaths.SaveDataFolderPath, "EntityDissection.md");
             try
             {
-                File.WriteAllText(path, markdown.ToString(), new UTF8Encoding(false));
+                File.WriteAllText(path, markdown, new UTF8Encoding(false));
                 Messages.Message("OMW_ExportAnalysisComplete".Translate(path), MessageTypeDefOf.PositiveEvent, historical: false);
             }
             catch (System.Exception ex)
@@ -147,21 +109,172 @@ namespace OMWEntityDissection
             }
         }
 
-        private static void AppendBenchEfficiencies(StringBuilder markdown)
+        private static string BuildAnalysisMarkdown(List<ThingDef> entities)
         {
+            StringBuilder markdown = new StringBuilder();
             StatDef stat = DefDatabase<StatDef>.GetNamed("OMW_DissectionEfficiency");
-            foreach (ThingDef bench in DefDatabase<RecipeDef>.GetNamed("OMW_DissectEntityCorpse").AllRecipeUsers)
-            {
-                if (!bench.MadeFromStuff)
-                {
-                    markdown.AppendLine($"- {bench.LabelCap} has an efficiency factor of {MarkdownNumber(bench.GetStatValueAbstract(stat))}.");
-                    continue;
-                }
+            ThingDef spot = DefDatabase<ThingDef>.GetNamed("OMW_EntityDissectionSpot");
+            ThingDef altar = DefDatabase<ThingDef>.GetNamed("OMW_EntityDissectionAltar");
+            ThingDef table = DefDatabase<ThingDef>.GetNamed("OMW_EntityDissectionTable");
+            float spotFactor = spot.GetStatValueAbstract(stat);
+            float altarFactor = altar.GetStatValueAbstract(stat, ThingDefOf.Steel);
+            float tableFactor = table.GetStatValueAbstract(stat);
 
-                markdown.AppendLine($"- {bench.LabelCap} has an efficiency factor set by its material:");
-                foreach (ThingDef stuff in GenStuff.AllowedStuffsFor(bench).OrderByDescending(stuff => bench.GetStatValueAbstract(stat, stuff)))
-                    markdown.AppendLine($"  - {stuff.LabelCap}: {MarkdownNumber(bench.GetStatValueAbstract(stat, stuff))}");
+            markdown.AppendLine("# Entity Dissection: the maths");
+            markdown.AppendLine();
+            markdown.AppendLine("One dissection destroys the corpse and gives anomaly study, bioferrite and meat.");
+            markdown.AppendLine();
+
+            markdown.AppendLine("## 1. Bench factor");
+            markdown.AppendLine();
+            markdown.AppendLine("| Bench or altar material | Factor |");
+            markdown.AppendLine("| :--- | ---: |");
+            List<(string name, float factor)> benches = new List<(string, float)>
+            {
+                ("Dissection spot", spotFactor),
+                ("Dissection table", tableFactor)
+            };
+            foreach (ThingDef stuff in GenStuff.AllowedStuffsFor(altar))
+                benches.Add(($"Altar, {stuff.label}", altar.GetStatValueAbstract(stat, stuff)));
+            foreach ((string name, float factor) in benches.OrderByDescending(bench => bench.factor).ThenBy(bench => bench.name))
+                markdown.AppendLine($"| {name} | {MarkdownNumber(factor)} |");
+            markdown.AppendLine();
+
+            AppendFormulas(markdown);
+            AppendWorkedExample(markdown, tableFactor);
+
+            // Basic, then advanced, then other study types, then entities with none.
+            List<IGrouping<string, ThingDef>> mods = entities
+                .OrderBy(entity => StudyRank(EntityKnowledgeCategory(entity)))
+                .ThenBy(entity => EntityDissectionCalculations.TotalStudyAmount(entity.defName))
+                .ThenBy(entity => entity.label)
+                .GroupBy(entity => entity.modContentPack?.Name ?? "Unknown mod")
+                .OrderBy(mod => mod.Key)
+                .ToList();
+
+            markdown.AppendLine("## Entity values");
+            foreach (IGrouping<string, ThingDef> mod in mods)
+            {
+                markdown.AppendLine();
+                markdown.AppendLine($"### {mod.Key}");
+                markdown.AppendLine();
+                markdown.AppendLine("| Entity | Body size | Bioferrite density | Total study | Study type |");
+                markdown.AppendLine("| :--- | ---: | ---: | ---: | :--- |");
+                foreach (ThingDef entity in mod)
+                {
+                    float bodySize = entity.race?.baseBodySize ?? 1f;
+                    float density = entity.GetCompProperties<CompProperties_ProducesBioferrite>()?.bioferriteDensity ?? 1f;
+                    float totalStudy = EntityDissectionCalculations.TotalStudyAmount(entity.defName);
+                    string studyType = EntityKnowledgeCategory(entity)?.label ?? "none";
+                    markdown.AppendLine($"| {entity.LabelCap} | {MarkdownNumber(bodySize)} | {MarkdownNumber(density)} | {MarkdownNumber(totalStudy)} | {studyType} |");
+                }
             }
+            markdown.AppendLine();
+
+            markdown.AppendLine("## Results at Intellectual 5 and 100% study efficiency");
+            markdown.AppendLine();
+            markdown.AppendLine("Here the multiplier equals the bench factor. The altar column is a steel altar.");
+            foreach (IGrouping<string, ThingDef> mod in mods)
+            {
+                markdown.AppendLine();
+                markdown.AppendLine($"### {mod.Key}");
+                markdown.AppendLine();
+                markdown.AppendLine("| Entity | Spot: Study / Bioferrite | Altar: Study / Bioferrite | Table: Study / Bioferrite |");
+                markdown.AppendLine("| :--- | ---: | ---: | ---: |");
+                foreach (ThingDef entity in mod)
+                    markdown.AppendLine($"| {entity.LabelCap} | {ResultCell(entity, spotFactor)} | {ResultCell(entity, altarFactor)} | {ResultCell(entity, tableFactor)} |");
+            }
+
+            return markdown.ToString();
+        }
+
+        private static void AppendFormulas(StringBuilder markdown)
+        {
+            string[] lines =
+            {
+                "## 2. Skill bonus",
+                "",
+                "    skill bonus = (Intellectual level - 5) / 25",
+                "",
+                "| Intellectual | 0 | 5 | 10 | 15 | 20 | 30 |",
+                "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
+                "| Skill bonus | -0.2 | 0 | +0.2 | +0.4 | +0.6 | +1 |",
+                "",
+                "Levels above 30 count as 30.",
+                "",
+                "## 3. Multiplier for study and bioferrite",
+                "",
+                "    multiplier = (study efficiency + skill bonus) x bench factor",
+                "",
+                "Study efficiency is the pawn's own stat (100% = 1). If the part in brackets falls below 0, it counts as 0.",
+                "",
+                "## 4. Anomaly study",
+                "",
+                "    study = entity's total anomaly study / 4 x multiplier",
+                "",
+                "The study goes to the entity's study type (basic or advanced). An entity with no study type gives none.",
+                "",
+                "## 5. Bioferrite",
+                "",
+                "    bioferrite = body size x bioferrite density x multiplier",
+                "",
+                "The result is rounded to the nearest whole number. An exact half goes to the even number (10.5 gives 10, 11.5 gives 12).",
+                "",
+                "`body size x bioferrite density` is also what the entity gives a bioferrite extractor per day.",
+                "",
+                "## 6. Meat",
+                "",
+                "    meat = the corpse's meat amount x study efficiency x bench factor",
+                "",
+                "Intellectual does not change meat. The fraction left over is the chance of one more.",
+                "",
+                "The meat amount is the game's own butchering value. It starts at 140 x body size and drops for missing body parts, malnutrition, harder difficulties and unhealed wounds (x 0.66). The game also raises amounts below 40.",
+                ""
+            };
+            foreach (string line in lines)
+                markdown.AppendLine(line);
+        }
+
+        private static void AppendWorkedExample(StringBuilder markdown, float tableFactor)
+        {
+            ThingDef? revenant = DefDatabase<ThingDef>.GetNamedSilentFail("Revenant");
+            if (revenant == null)
+                return;
+
+            float bodySize = revenant.race?.baseBodySize ?? 1f;
+            float density = revenant.GetCompProperties<CompProperties_ProducesBioferrite>()?.bioferriteDensity ?? 1f;
+            float totalStudy = EntityDissectionCalculations.TotalStudyAmount(revenant.defName);
+            float multiplier = 1.2f * tableFactor;
+            string studyType = EntityKnowledgeCategory(revenant)?.label ?? "none";
+
+            markdown.AppendLine("## Worked example");
+            markdown.AppendLine();
+            markdown.AppendLine("A pawn with 100% study efficiency and Intellectual 10 dissects a revenant on the table.");
+            markdown.AppendLine();
+            markdown.AppendLine("    skill bonus = (10 - 5) / 25          = 0.2");
+            markdown.AppendLine($"    multiplier  = (1 + 0.2) x {MarkdownNumber(tableFactor)}        = {MarkdownNumber(multiplier)}");
+            markdown.AppendLine($"    study       = {MarkdownNumber(totalStudy)} / 4 x {MarkdownNumber(multiplier)}            = {MarkdownNumber(totalStudy / 4f * multiplier)} {studyType}");
+            markdown.AppendLine($"    bioferrite  = {MarkdownNumber(bodySize)} x {MarkdownNumber(density)} x {MarkdownNumber(multiplier)} = {MarkdownNumber(bodySize * density * multiplier)}      = {EntityDissectionCalculations.BioferriteCount(revenant.defName, multiplier)}");
+            markdown.AppendLine();
+        }
+
+        private static int StudyRank(KnowledgeCategoryDef? category)
+        {
+            return category?.defName switch
+            {
+                "Basic" => 0,
+                "Advanced" => 1,
+                null => 3,
+                _ => 2
+            };
+        }
+
+        private static string ResultCell(ThingDef entity, float factor)
+        {
+            float study = EntityKnowledgeCategory(entity) == null
+                ? 0f
+                : EntityDissectionCalculations.StudyAmount(entity.defName) * factor;
+            return $"{MarkdownNumber(study)} / {EntityDissectionCalculations.BioferriteCount(entity.defName, factor)}";
         }
 
         private static string MarkdownNumber(float value)
@@ -177,7 +290,6 @@ namespace OMWEntityDissection
 
             return DefDatabase<ThingDef>.AllDefs
                 .Where(def => def.category == ThingCategory.Pawn && def.race?.FleshType?.corpseCategory == category)
-                .OrderBy(def => def.LabelCap.ToString())
                 .ToList();
         }
 

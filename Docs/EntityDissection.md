@@ -6,9 +6,8 @@ One dissection destroys the corpse and gives anomaly study, bioferrite and meat.
 
 | Bench or altar material | Factor |
 | :--- | ---: |
-| Dissection spot | 0.5 |
-| Dissection table | 1.5 |
 | Altar, bioferrite | 1.5 |
+| Dissection table | 1.5 |
 | Altar, obsidian | 1.35 |
 | Altar, plasteel | 1.3 |
 | Altar, silver | 1.2 |
@@ -22,8 +21,7 @@ One dissection destroys the corpse and gives anomaly study, bioferrite and meat.
 | Altar, marble | 0.7 |
 | Altar, limestone | 0.65 |
 | Altar, sandstone | 0.6 |
-
-An altar made of any other material has a factor of 1.
+| Dissection spot | 0.5 |
 
 ## 2. Skill bonus
 
@@ -74,40 +72,44 @@ A pawn with 100% study efficiency and Intellectual 10 dissects a revenant on the
 
 ## Entity values
 
+### Anomaly
+
 | Entity | Body size | Bioferrite density | Total study | Study type |
 | :--- | ---: | ---: | ---: | :--- |
-| Bulbfreak | 3.5 | 2 | 2.5 | advanced |
-| Chimera | 2.15 | 1.5 | 1 | advanced |
-| Devourer | 4 | 1 | 2 | advanced |
-| Dreadmeld | 5 | 1 | 0 | none |
 | Fingerspike | 0.6 | 2 | 1 | basic |
-| Fleshmass nucleus | 1 | 3 | 3 | advanced |
-| Gorehulk | 2 | 1.5 | 2 | basic |
-| Metalhorror | 1 | 4 | 4 | advanced |
-| Nociosphere | 3.6 | 2 | 2.5 | advanced |
-| Noctol | 1 | 3 | 1 | advanced |
-| Revenant | 1 | 4 | 3 | advanced |
 | Sightstealer | 0.8 | 2 | 1.5 | basic |
+| Gorehulk | 2 | 1.5 | 2 | basic |
 | Toughspike | 1 | 2 | 2 | basic |
 | Trispike | 1 | 2 | 2 | basic |
+| Chimera | 2.15 | 1.5 | 1 | advanced |
+| Noctol | 1 | 3 | 1 | advanced |
+| Devourer | 4 | 1 | 2 | advanced |
+| Bulbfreak | 3.5 | 2 | 2.5 | advanced |
+| Nociosphere | 3.6 | 2 | 2.5 | advanced |
+| Fleshmass nucleus | 1 | 3 | 3 | advanced |
+| Revenant | 1 | 4 | 3 | advanced |
+| Metalhorror | 1 | 4 | 4 | advanced |
+| Dreadmeld | 5 | 1 | 0 | none |
 
 ## Results at Intellectual 5 and 100% study efficiency
 
-Here the multiplier equals the bench factor.
+Here the multiplier equals the bench factor. The altar column is a steel altar.
 
-| Entity | Study: spot | Study: factor 1 | Study: table | Bioferrite: spot | Bioferrite: factor 1 | Bioferrite: table |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bulbfreak | 0.31 | 0.63 | 0.94 | 4 | 7 | 10 |
-| Chimera | 0.13 | 0.25 | 0.38 | 2 | 3 | 5 |
-| Devourer | 0.25 | 0.5 | 0.75 | 2 | 4 | 6 |
-| Dreadmeld | 0 | 0 | 0 | 2 | 5 | 8 |
-| Fingerspike | 0.13 | 0.25 | 0.38 | 1 | 1 | 2 |
-| Fleshmass nucleus | 0.38 | 0.75 | 1.13 | 2 | 3 | 4 |
-| Gorehulk | 0.25 | 0.5 | 0.75 | 2 | 3 | 4 |
-| Metalhorror | 0.5 | 1 | 1.5 | 2 | 4 | 6 |
-| Nociosphere | 0.31 | 0.63 | 0.94 | 4 | 7 | 11 |
-| Noctol | 0.13 | 0.25 | 0.38 | 2 | 3 | 4 |
-| Revenant | 0.38 | 0.75 | 1.13 | 2 | 4 | 6 |
-| Sightstealer | 0.19 | 0.38 | 0.56 | 1 | 2 | 2 |
-| Toughspike | 0.25 | 0.5 | 0.75 | 1 | 2 | 3 |
-| Trispike | 0.25 | 0.5 | 0.75 | 1 | 2 | 3 |
+### Anomaly
+
+| Entity | Spot: Study / Bioferrite | Altar: Study / Bioferrite | Table: Study / Bioferrite |
+| :--- | ---: | ---: | ---: |
+| Fingerspike | 0.13 / 1 | 0.25 / 1 | 0.38 / 2 |
+| Sightstealer | 0.19 / 1 | 0.38 / 2 | 0.56 / 2 |
+| Gorehulk | 0.25 / 2 | 0.5 / 3 | 0.75 / 4 |
+| Toughspike | 0.25 / 1 | 0.5 / 2 | 0.75 / 3 |
+| Trispike | 0.25 / 1 | 0.5 / 2 | 0.75 / 3 |
+| Chimera | 0.13 / 2 | 0.25 / 3 | 0.38 / 5 |
+| Noctol | 0.13 / 2 | 0.25 / 3 | 0.38 / 4 |
+| Devourer | 0.25 / 2 | 0.5 / 4 | 0.75 / 6 |
+| Bulbfreak | 0.31 / 4 | 0.63 / 7 | 0.94 / 10 |
+| Nociosphere | 0.31 / 4 | 0.63 / 7 | 0.94 / 11 |
+| Fleshmass nucleus | 0.38 / 2 | 0.75 / 3 | 1.13 / 4 |
+| Revenant | 0.38 / 2 | 0.75 / 4 | 1.13 / 6 |
+| Metalhorror | 0.5 / 2 | 1 / 4 | 1.5 / 6 |
+| Dreadmeld | 0 / 2 | 0 / 5 | 0 / 8 |
