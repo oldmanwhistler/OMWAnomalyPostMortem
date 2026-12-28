@@ -149,8 +149,10 @@ namespace OMWEntityDissection
                     if (pawn.Dead || pawn.Destroyed)
                         continue;
 
-                    pawn.Kill(null);
-                    // Some modded bosses refuse to die, so they are removed instead.
+                    // Modded death effects expect a cell, which a pawn hidden off the map does not have.
+                    if (pawn.Spawned || pawn.ParentHolder is Building_HoldingPlatform)
+                        pawn.Kill(null);
+                    // Some modded bosses also refuse to die, so those are removed too.
                     if (!pawn.Dead && !pawn.Destroyed)
                         pawn.Destroy();
                     killed++;
