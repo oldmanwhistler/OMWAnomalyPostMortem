@@ -131,7 +131,11 @@ namespace OMWEntityDissection
             actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         public static void KillAllEntities()
         {
-            Map map = Find.CurrentMap;
+            KillEntities(Find.CurrentMap);
+        }
+
+        private static void KillEntities(Map map)
+        {
             ThingCategoryDef? entityCorpseCategory = DefDatabase<ThingCategoryDef>.GetNamedSilentFail("CorpsesEntity");
 
             // AllPawns includes those held on platforms. Some entities leave others behind when they die.
@@ -273,21 +277,9 @@ namespace OMWEntityDissection
                 }
             }
 
-            KillEntityPawns(map, entityCorpseCategory);
+            KillEntities(map);
             DestroyAllFire(map);
             EntityCleanupMapComponent.Schedule(map);
-        }
-
-        private static void KillEntityPawns(Map map, ThingCategoryDef entityCorpseCategory)
-        {
-            foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned.ToList())
-            {
-                if (pawn.Destroyed || pawn.Dead)
-                    continue;
-
-                if (pawn.RaceProps?.FleshType?.corpseCategory == entityCorpseCategory)
-                    pawn.Kill(null);
-            }
         }
 
         private static void DestroyAllFire(Map map)
@@ -318,9 +310,7 @@ namespace OMWEntityDissection
                     return;
 
                 repeatTick = -1;
-                ThingCategoryDef? entityCorpseCategory = DefDatabase<ThingCategoryDef>.GetNamedSilentFail("CorpsesEntity");
-                if (entityCorpseCategory != null)
-                    KillEntityPawns(map, entityCorpseCategory);
+                KillEntities(map);
                 DestroyAllFire(map);
             }
 
