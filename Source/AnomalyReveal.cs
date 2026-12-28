@@ -28,15 +28,15 @@ namespace OMWEntityDissection
         {
             EntityCodex codex = Find.EntityCodex;
             var categories = CodexField<Dictionary<EntityCategoryDef, bool>>(codex, "hiddenCategories");
-            foreach (EntityCategoryDef category in DefDatabase<EntityCategoryDef>.AllDefs)
+            foreach (EntityCategoryDef category in DefDatabase<EntityCategoryDef>.AllDefs.Where(Included))
                 categories[category] = false;
 
             var entries = CodexField<Dictionary<EntityCodexEntryDef, bool>>(codex, "hiddenEntries");
-            foreach (EntityCodexEntryDef entry in DefDatabase<EntityCodexEntryDef>.AllDefs)
+            foreach (EntityCodexEntryDef entry in DefDatabase<EntityCodexEntryDef>.AllDefs.Where(Included))
                 entries[entry] = false;
 
             var entities = CodexField<HashSet<ThingDef>>(codex, "discoveredEntities");
-            foreach (ThingDef def in DefDatabase<ThingDef>.AllDefs)
+            foreach (ThingDef def in DefDatabase<ThingDef>.AllDefs.Where(Included))
             {
                 if (def.entityCodexEntry != null)
                     entities.Add(def);
@@ -47,7 +47,7 @@ namespace OMWEntityDissection
         // Mods such as Anomalies Expected also hide an anomaly project until its research notes have been analysed.
         private static void CompleteResearchAnalysis()
         {
-            foreach (ResearchProjectDef project in DefDatabase<ResearchProjectDef>.AllDefs)
+            foreach (ResearchProjectDef project in DefDatabase<ResearchProjectDef>.AllDefs.Where(Included))
             {
                 if (project.knowledgeCategory == null || project.requiredAnalyzed.NullOrEmpty())
                     continue;
@@ -77,6 +77,9 @@ namespace OMWEntityDissection
                 highest.SetValue(Find.Anomaly, level);
             Find.ResearchManager.Notify_MonolithLevelChanged(Find.Anomaly.HighestLevelReached);
         }
+
+        // Cthulhu - Anomaly Expansion sends its ending once its codex is full, so its content is left to its story.
+        private static bool Included(Def def) => def.modContentPack?.PackageId != "yexiaoyang.cthulhuanomalyexpansion";
 
         private static T CodexField<T>(EntityCodex codex, string name)
         {
