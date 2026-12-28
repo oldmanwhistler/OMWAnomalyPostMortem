@@ -2,15 +2,9 @@
 
 ## Void Universe - DLC Collaboration
 
-No interaction. The entity dissection circle is available sooner than the entity dissection table and does more. This mod is my attempt to fix some quality-of-life issues with the entity dissection table:
+The "entity anomaly table" is disabled with XML patch to avoid confusion with the "entity dissection table".
 
-| Void Universe | Entity Dissection (this mod) |
-| --- | --- |
-| Requires anomaly research so needs holding platforms | Available without research |
-| Industrial | Suitable for neolithic or medieval. Stuffable so build it out of steel or plasteel for spacer. |
-| Only gives dark study | Gives dark study, twisted meat and bioferrite |
-
-## Mods that add entities
+## Tests with mods that add entities
 
 [New Anomaly Threats](https://steamcommunity.com/sharedfiles/filedetails/?id=3274840013)
 [Anomaly Portal](https://steamcommunity.com/sharedfiles/filedetails/?id=3259426560)
@@ -25,3 +19,9 @@ No interaction. The entity dissection circle is available sooner than the entity
 [Old Passenger's Anomaly Expand](https://steamcommunity.com/sharedfiles/filedetails/?id=3810767837)
 [Cthulhu - Anomaly Expansion异象扩展：克苏鲁](https://steamcommunity.com/sharedfiles/filedetails/?id=3740564738)
 [Anomaly: Void Archive](https://steamcommunity.com/sharedfiles/filedetails/?id=3863732038)
+
+### Cthulhu - Anomaly Expansion
+
+The "reveal all entities" button does not unlock Cthulhu's story research, because the mod gates it behind its own story. 
+
+The reveal button discovers Cthulhu's codex entries, and the mod then sends its Epilogue letter. Do not use the button in a save where you want to earn that ending.
