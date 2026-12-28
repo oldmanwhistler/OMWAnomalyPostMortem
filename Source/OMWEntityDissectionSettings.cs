@@ -242,24 +242,24 @@ namespace OMWEntityDissection
 
         private static void AppendWorkedExample(StringBuilder markdown, float tableFactor)
         {
-            ThingDef? revenant = DefDatabase<ThingDef>.GetNamedSilentFail("Revenant");
-            if (revenant == null)
+            ThingDef? chimera = DefDatabase<ThingDef>.GetNamedSilentFail("Chimera");
+            if (chimera == null)
                 return;
 
-            float bodySize = revenant.race?.baseBodySize ?? 1f;
-            float density = revenant.GetCompProperties<CompProperties_ProducesBioferrite>()?.bioferriteDensity ?? 1f;
-            float totalStudy = EntityDissectionCalculations.TotalStudyAmount(revenant.defName);
+            float bodySize = chimera.race?.baseBodySize ?? 1f;
+            float density = chimera.GetCompProperties<CompProperties_ProducesBioferrite>()?.bioferriteDensity ?? 1f;
+            float totalStudy = EntityDissectionCalculations.TotalStudyAmount(chimera.defName);
             float multiplier = 1.2f * tableFactor;
-            string studyType = EntityKnowledgeCategory(revenant)?.label ?? "none";
+            string studyType = EntityKnowledgeCategory(chimera)?.label ?? "none";
 
             markdown.AppendLine("## Worked example");
             markdown.AppendLine();
-            markdown.AppendLine("A pawn with 100% study efficiency and Intellectual 10 dissects a revenant on the table.");
+            markdown.AppendLine("A pawn with 100% study efficiency and Intellectual 10 dissects a chimera on the table.");
             markdown.AppendLine();
             markdown.AppendLine("    skill bonus = (10 - 5) / 25          = 0.2");
             markdown.AppendLine($"    multiplier  = (1 + 0.2) x {MarkdownNumber(tableFactor)}        = {MarkdownNumber(multiplier)}");
             markdown.AppendLine($"    study       = {MarkdownNumber(totalStudy)} / 4 x {MarkdownNumber(multiplier)}            = {MarkdownNumber(totalStudy / 4f * multiplier)} {studyType}");
-            markdown.AppendLine($"    bioferrite  = {MarkdownNumber(bodySize)} x {MarkdownNumber(density)} x {MarkdownNumber(multiplier)} = {MarkdownNumber(bodySize * density * multiplier)}      = {EntityDissectionCalculations.BioferriteCount(revenant.defName, multiplier)}");
+            markdown.AppendLine($"    bioferrite  = {MarkdownNumber(bodySize)} x {MarkdownNumber(density)} x {MarkdownNumber(multiplier)} = {MarkdownNumber(bodySize * density * multiplier)}      = {EntityDissectionCalculations.BioferriteCount(chimera.defName, multiplier)}");
             markdown.AppendLine();
         }
 
@@ -294,7 +294,7 @@ namespace OMWEntityDissection
                 return new List<ThingDef>();
 
             return DefDatabase<ThingDef>.AllDefs
-                .Where(def => def.category == ThingCategory.Pawn && def.race?.FleshType?.corpseCategory == category)
+                .Where(def => def.category == ThingCategory.Pawn && def.race?.FleshType?.corpseCategory == category && def.race.hasCorpse)
                 .ToList();
         }
 
