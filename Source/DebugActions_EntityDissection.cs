@@ -8,26 +8,26 @@ namespace OMWAnomalyPostMortem
 {
     public static class DebugActions_EntityDissection
     {
-        [DebugAction("OMW", "Spawn minified dissection circles in every stone/metal", requiresAnomaly = true,
+        [DebugAction("OMW", "OMWEntityDissection: Spawn minified dissection altars in every stone/metal", requiresAnomaly = true,
             actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        public static void SpawnMinifiedDissectionCircles()
+        public static void SpawnMinifiedDissectionAltars()
         {
             Map map = Find.CurrentMap;
             if (map == null)
             {
-                Log.Error("[OMW Anomaly: Post Mortem] Cannot spawn minified dissection circles: there is no current map.");
+                Log.Error("[OMW Anomaly: Post Mortem] Cannot spawn minified dissection Altars: there is no current map.");
                 return;
             }
 
-            ThingDef circleDef = DefDatabase<ThingDef>.GetNamedSilentFail("OMW_EntityDissectionCircle");
-            if (circleDef == null)
+            ThingDef AltarDef = DefDatabase<ThingDef>.GetNamedSilentFail("OMW_EntityDissectionAltar");
+            if (AltarDef == null)
             {
-                Log.Error("[OMW Anomaly: Post Mortem] Cannot spawn minified dissection circles: OMW_EntityDissectionCircle was not found.");
+                Log.Error("[OMW Anomaly: Post Mortem] Cannot spawn minified dissection Altars: OMW_EntityDissectionAltar was not found.");
                 return;
             }
-            if (!circleDef.Minifiable)
+            if (!AltarDef.Minifiable)
             {
-                Log.Error("[OMW Anomaly: Post Mortem] Cannot spawn minified dissection circles: OMW_EntityDissectionCircle has no minifiedDef.");
+                Log.Error("[OMW Anomaly: Post Mortem] Cannot spawn minified dissection Altars: OMW_EntityDissectionAltar has no minifiedDef.");
                 return;
             }
 
@@ -40,47 +40,47 @@ namespace OMWAnomalyPostMortem
             IntVec3 targetCell = UI.MouseCell();
             if (!targetCell.InBounds(map))
             {
-                Log.Error("[OMW Anomaly: Post Mortem] Cannot spawn minified dissection circles: clicked cell is outside the current map.");
+                Log.Error("[OMW Anomaly: Post Mortem] Cannot spawn minified dissection Altars: clicked cell is outside the current map.");
                 return;
             }
 
             foreach (ThingDef stuff in stuffDefs)
             {
-                Thing? circle = null;
+                Thing? Altar = null;
                 MinifiedThing? minified = null;
                 try
                 {
-                    if (!circleDef.stuffCategories.NullOrEmpty() && !circleDef.stuffCategories.Any(category => stuff.stuffProps?.categories?.Contains(category) == true))
+                    if (!AltarDef.stuffCategories.NullOrEmpty() && !AltarDef.stuffCategories.Any(category => stuff.stuffProps?.categories?.Contains(category) == true))
                     {
                         failed++;
-                        Log.Warning($"[OMW Anomaly: Post Mortem] Skipping {stuff.defName}: it is not allowed by the circle's stuffCategories.");
+                        Log.Warning($"[OMW Anomaly: Post Mortem] Skipping {stuff.defName}: it is not allowed by the Altar's stuffCategories.");
                         continue;
                     }
 
-                    circle = ThingMaker.MakeThing(circleDef, stuff);
-                    if (circle == null || circle.Stuff != stuff)
+                    Altar = ThingMaker.MakeThing(AltarDef, stuff);
+                    if (Altar == null || Altar.Stuff != stuff)
                     {
                         failed++;
-                        Log.Error($"[OMW Anomaly: Post Mortem] Failed to create a dissection circle using {stuff.defName}; created thing was null or had unexpected stuff.");
-                        circle?.Destroy();
+                        Log.Error($"[OMW Anomaly: Post Mortem] Failed to create a dissection Altar using {stuff.defName}; created thing was null or had unexpected stuff.");
+                        Altar?.Destroy();
                         continue;
                     }
 
-                    minified = circle.MakeMinified();
-                    if (minified == null || minified.InnerThing != circle)
+                    minified = Altar.MakeMinified();
+                    if (minified == null || minified.InnerThing != Altar)
                     {
                         failed++;
-                        Log.Error($"[OMW Anomaly: Post Mortem] Failed to minify the {stuff.defName} dissection circle.");
+                        Log.Error($"[OMW Anomaly: Post Mortem] Failed to minify the {stuff.defName} dissection Altar.");
                         minified?.Destroy();
-                        if (!circle.Destroyed)
-                            circle.Destroy();
+                        if (!Altar.Destroyed)
+                            Altar.Destroy();
                         continue;
                     }
 
                     if (!GenPlace.TryPlaceThing(minified, targetCell, map, ThingPlaceMode.Near) || !minified.Spawned)
                     {
                         failed++;
-                        Log.Error($"[OMW Anomaly: Post Mortem] Could not place the minified {stuff.defName} dissection circle near the clicked cell.");
+                        Log.Error($"[OMW Anomaly: Post Mortem] Could not place the minified {stuff.defName} dissection Altar near the clicked cell.");
                         if (!minified.Destroyed)
                             minified.Destroy();
                         continue;
@@ -91,15 +91,15 @@ namespace OMWAnomalyPostMortem
                 catch (System.Exception ex)
                 {
                     failed++;
-                    Log.Error($"[OMW Anomaly: Post Mortem] Exception while spawning a minified circle using {stuff.defName}: {ex}");
+                    Log.Error($"[OMW Anomaly: Post Mortem] Exception while spawning a minified Altar using {stuff.defName}: {ex}");
                     if (minified != null && !minified.Destroyed)
                         minified.Destroy();
-                    else if (circle != null && !circle.Destroyed && !circle.Spawned)
-                        circle.Destroy();
+                    else if (Altar != null && !Altar.Destroyed && !Altar.Spawned)
+                        Altar.Destroy();
                 }
             }
 
-            Log.Message($"[OMW Anomaly: Post Mortem] Minified dissection circle spawn finished: {spawned} spawned, {failed} failed, {stuffDefs.Count} stone/metal stuff defs checked.");
+            Log.Message($"[OMW Anomaly: Post Mortem] Minified dissection Altar spawn finished: {spawned} spawned, {failed} failed, {stuffDefs.Count} stone/metal stuff defs checked.");
         }
 
         private static bool IsStoneOrMetalStuff(ThingDef def)
@@ -108,7 +108,7 @@ namespace OMWAnomalyPostMortem
                 category.defName == "Metallic" || category.defName == "Stony");
         }
 
-        [DebugAction("OMW", "Spawn stone/metal and entity corpse stockpiles", requiresAnomaly = true,
+        [DebugAction("OMW", "OMWEntityDissection: Spawn entity corpse stockpiles", requiresAnomaly = true,
             actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         public static void SpawnDissectionTestStockpiles()
         {
@@ -124,7 +124,7 @@ namespace OMWAnomalyPostMortem
             }
 
             FillWithEntityCorpses(zone, map);
-            FillWithStoneAndMetal(zone, map);            
+            FillWithStoneAndMetal(zone, map);
         }
 
         private static Zone_Stockpile? CreateZone(Map map, int size, string label, IntVec3 center)
@@ -228,8 +228,74 @@ namespace OMWAnomalyPostMortem
                     Pawn pawn = PawnGenerator.GeneratePawn(kind);
                     IntVec3 cell = cells[cellIndex++];
                     GenSpawn.Spawn(pawn, cell, map);
-                    pawn.Kill(null);
                 }
+            }
+
+            KillEntityPawns(map, entityCorpseCategory);
+            DestroyAllFire(map);
+            EntityCleanupMapComponent.Schedule(map);
+        }
+
+        private static void KillEntityPawns(Map map, ThingCategoryDef entityCorpseCategory)
+        {
+            foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned.ToList())
+            {
+                if (pawn.Destroyed || pawn.Dead)
+                    continue;
+
+                if (pawn.RaceProps?.FleshType?.corpseCategory == entityCorpseCategory)
+                    pawn.Kill(null);
+            }
+        }
+
+        private static void DestroyAllFire(Map map)
+        {
+            foreach (Thing fire in map.listerThings.ThingsInGroup(ThingRequestGroup.Fire).ToList())
+            {
+                if (!fire.Destroyed)
+                    fire.Destroy();
+            }
+        }
+
+        private sealed class EntityCleanupMapComponent : MapComponent
+        {
+            private int repeatTick = -1;
+
+            public EntityCleanupMapComponent(Map map) : base(map)
+            {
+            }
+
+            public void Schedule()
+            {
+                repeatTick = Find.TickManager.TicksGame + 60;
+            }
+
+            public override void MapComponentTick()
+            {
+                if (repeatTick < 0 || Find.TickManager.TicksGame < repeatTick)
+                    return;
+
+                repeatTick = -1;
+                ThingCategoryDef? entityCorpseCategory = DefDatabase<ThingCategoryDef>.GetNamedSilentFail("CorpsesEntity");
+                if (entityCorpseCategory != null)
+                    KillEntityPawns(map, entityCorpseCategory);
+                DestroyAllFire(map);
+            }
+
+            public override void ExposeData()
+            {
+                Scribe_Values.Look(ref repeatTick, "omwEntityCleanupRepeatTick", -1);
+            }
+
+            public static void Schedule(Map map)
+            {
+                EntityCleanupMapComponent? component = map.GetComponent<EntityCleanupMapComponent>();
+                if (component == null)
+                {
+                    component = new EntityCleanupMapComponent(map);
+                    map.components.Add(component);
+                }
+                component.Schedule();
             }
         }
     }

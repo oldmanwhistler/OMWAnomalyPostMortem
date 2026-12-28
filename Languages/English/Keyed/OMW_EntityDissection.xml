@@ -2,23 +2,14 @@
 <LanguageData>
   <OMW_SettingsCategory>Entity dissection</OMW_SettingsCategory>
   <OMW_ControlsTab>Controls</OMW_ControlsTab>
-  <OMW_AnalysisTab>Analysis</OMW_AnalysisTab>
   <OMW_DebugLoggingLabel>Log dissection details</OMW_DebugLoggingLabel>
-  <OMW_DebugLoggingDescription>Write the entity, anomaly study type and amount, recipe efficiency factor, and bioferrite yield to the log for every dissection.</OMW_DebugLoggingDescription>
+  <OMW_DebugLoggingDescription>Write the entity, recipe efficiency factor, anomaly study type and amount, and bioferrite yield to the log for every dissection.</OMW_DebugLoggingDescription>
   <OMW_PrepareRemovalButton>Prepare for mod removal</OMW_PrepareRemovalButton>
   <OMW_ExportAnalysisButton>Export analysis to Markdown</OMW_ExportAnalysisButton>
   <OMW_ExportAnalysisComplete>Entity analysis exported to: {0}</OMW_ExportAnalysisComplete>
   <OMW_ExportAnalysisFailed>Could not export entity analysis to Markdown. Check the log for details.</OMW_ExportAnalysisFailed>
   <OMW_PrepareRemovalConfirm>This will destroy every entity dissection circle on every loaded map and interrupt pawns currently using one. This cannot be undone. Continue?</OMW_PrepareRemovalConfirm>
   <OMW_PrepareRemovalDone>All entity dissection circles were removed and their active bills were interrupted.</OMW_PrepareRemovalDone>
-  <OMW_EntityLabel>Entity</OMW_EntityLabel>
   <OMW_NoEntityDefs>No entity types were found.</OMW_NoEntityDefs>
-  <OMW_SkillLevelColumn>Skill</OMW_SkillLevelColumn>
-  <OMW_SkillFactorColumn>Converted</OMW_SkillFactorColumn>
-  <OMW_StudyAmountColumn>Dark Study</OMW_StudyAmountColumn>
-  <OMW_TwistedMeatColumn>Twisted meat</OMW_TwistedMeatColumn>
-  <OMW_ButcherMeatColumn>Butchering</OMW_ButcherMeatColumn>
-  <OMW_BioferriteColumn>Bioferrite</OMW_BioferriteColumn>
-  <OMW_AnalysisEntityFacts>Body size: {0}  |  Bioferrite density: {1}  |  Study type: {2}  |  Total anomaly study: {3}  |  Study per day: {4}</OMW_AnalysisEntityFacts>
-  <OMW_DissectDebugLog>Dissection | Entity: {0} | Study: {1} +{2} | Efficiency factor: {3} | Bioferrite: {4}</OMW_DissectDebugLog>
+  <OMW_DissectDebugLog>Dissection | Entity: {0} | Efficiency factor: {1} | Study: {2} +{3} | Bioferrite: {4}</OMW_DissectDebugLog>
 </LanguageData>

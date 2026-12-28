@@ -8,7 +8,7 @@
     <category>Building</category>
     <selectable>true</selectable>
     <graphicData>
-      <texPath>Things/Building/DissectionSpot</texPath>
+      <texPath>Things/Building/OMW_EntityDissection/DissectionSpot</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <ThingDef>
-    <defName>OMW_EntityDissectionCircle</defName>
+    <defName>OMW_EntityDissectionAltar</defName>
     <label>entity autopsy altar</label>
     <description>A circular altar for dissecting entity corpses. Dark Study work yields anomaly knowledge, twisted meat, and bioferrite.</description>
     <thingClass>Building_WorkTable</thingClass>
@@ -10,7 +10,7 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories><li>BuildingsMisc</li></thingCategories>
     <graphicData>
-      <texPath>Things/Building/DissectionCircle</texPath>
+      <texPath>Things/Building/OMW_EntityDissection/DissectionAltar</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1.25,1.25)</drawSize>
     </graphicData>
@@ -40,6 +40,9 @@
     </stuffCategories>
     <costList>
     </costList>
+    <researchPrerequisites>
+        <li>Stonecutting</li>
+    </researchPrerequisites>        
     <inspectorTabs><li>ITab_Bills</li></inspectorTabs>
     <building>
       <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>

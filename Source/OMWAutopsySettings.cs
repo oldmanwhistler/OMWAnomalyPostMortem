@@ -150,7 +150,7 @@ namespace OMWAnomalyPostMortem
 
         private static void PrepareForRemoval()
         {
-            ThingDef circleDef = DefDatabase<ThingDef>.GetNamedSilentFail("OMW_EntityDissectionCircle");
+            ThingDef circleDef = DefDatabase<ThingDef>.GetNamedSilentFail("OMW_EntityDissectionAltar");
             if (circleDef == null)
                 return;
 

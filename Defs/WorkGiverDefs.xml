@@ -7,8 +7,9 @@
     <workType>DarkStudy</workType>
     <priorityInType>90</priorityInType>
     <fixedBillGiverDefs>
-      <li>OMW_EntityDissectionCircle</li>
+      <li>OMW_EntityDissectionAltar</li>
       <li>OMW_EntityDissectionSpot</li>
+      <li>OMW_EntityDissectionTable</li>
     </fixedBillGiverDefs>
     <verb>dissecting at</verb>
     <gerund>dissecting at</gerund>

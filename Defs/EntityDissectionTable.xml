@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <ThingDef MayRequired="hailuan.voiduniverse">
+  <ThingDef>
     <defName>OMW_EntityDissectionTable</defName>
     <label>entity autopsy table</label>
     <description>A workbench for dissecting entity corpses. Dark Study work yields anomaly knowledge, twisted meat, and bioferrite.</description>
@@ -10,7 +10,7 @@
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories><li>BuildingsMisc</li></thingCategories>
         <graphicData>
-            <texPath>Things/Building/UV_ResearchBenchButcher/UV_ResearchBenchButcher</texPath>
+            <texPath>Things/Building/OMW_EntityDissection/DissectionTable</texPath>
             <graphicClass>Graphic_Multi</graphicClass>
             <drawSize>(3.5,1.5)</drawSize>
             <damageData>
@@ -23,8 +23,8 @@
         <castEdgeShadows>true</castEdgeShadows>
         <staticSunShadowHeight>0.20</staticSunShadowHeight>
         <costList>
-            <Steel>75</Steel>
-            <Bioferrite>20</Bioferrite> 
+            <Steel>100</Steel>
+            <Bioferrite>100</Bioferrite> 
         </costList>                
     <altitudeLayer>Building</altitudeLayer>
     <fillPercent>0.5</fillPercent>
@@ -46,7 +46,7 @@
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <surfaceType>Item</surfaceType>
     <researchPrerequisites>
-        <li>UV_Project_EntityAnatomyTable</li>
+        <li>Machining</li>
     </researchPrerequisites>    
     <inspectorTabs><li>ITab_Bills</li></inspectorTabs>
     <building>

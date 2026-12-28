@@ -43,9 +43,9 @@ namespace OMWAnomalyPostMortem
                     {
                         Log.Message("OMW_DissectDebugLog".Translate(
                             entity.def.LabelCap,
+                            efficiencyFactor.ToString("0.##"),                            
                             studyType,
-                            studyAmount.ToString("0.##"),
-                            efficiencyFactor.ToString("0.##"),
+                            studyAmount.ToString("0.##"),                            
                             bioferriteCount));
                     }
                 }

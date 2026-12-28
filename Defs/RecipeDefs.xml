@@ -28,8 +28,9 @@
       <specialFiltersToDisallow><li>AllowRotten</li></specialFiltersToDisallow>
     </fixedIngredientFilter>
     <recipeUsers>
-      <li>OMW_EntityDissectionCircle</li>
+      <li>OMW_EntityDissectionAltar</li>
       <li>OMW_EntityDissectionSpot</li>
+      <li>OMW_EntityDissectionTable</li>
     </recipeUsers>
   </RecipeDef>
 </Defs>
