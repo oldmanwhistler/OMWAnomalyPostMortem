@@ -127,6 +127,36 @@ namespace OMWEntityDissection
             FillWithStoneAndMetal(zone, map);
         }
 
+        [DebugAction("OMW", "OMWEntityDissection: Kill all entities", requiresAnomaly = true,
+            actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        public static void KillAllEntities()
+        {
+            Map map = Find.CurrentMap;
+            ThingCategoryDef? entityCorpseCategory = DefDatabase<ThingCategoryDef>.GetNamedSilentFail("CorpsesEntity");
+
+            // AllPawns includes those held on platforms. Some entities leave others behind when they die.
+            int killed = 0;
+            for (int pass = 0; pass < 5; pass++)
+            {
+                List<Pawn> entities = map.mapPawns.AllPawns
+                    .Where(pawn => !pawn.Dead && (pawn.RaceProps.IsAnomalyEntity || pawn.RaceProps.FleshType?.corpseCategory == entityCorpseCategory && entityCorpseCategory != null))
+                    .ToList();
+                if (entities.Count == 0)
+                    break;
+
+                foreach (Pawn pawn in entities)
+                {
+                    if (pawn.Dead || pawn.Destroyed)
+                        continue;
+
+                    pawn.Kill(null);
+                    killed++;
+                }
+            }
+
+            Log.Message($"[OMW Anomaly: Post Mortem] Killed {killed} entities.");
+        }
+
         private static Zone_Stockpile? CreateZone(Map map, int size, string label, IntVec3 center)
         {
             int half = size / 2;

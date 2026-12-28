@@ -17,6 +17,9 @@ namespace OMWEntityDissection
 
         private const float ButtonWidth = 230f;
 
+        private Vector2 scrollPosition;
+        private float contentHeight;
+
         private static readonly Color BlockFill = new ColorInt(42, 43, 44).ToColor;
         private static readonly Color BlockOutline = new ColorInt(110, 110, 110).ToColor;
         private static readonly Color DangerOutline = new ColorInt(140, 74, 67).ToColor;
@@ -35,17 +38,28 @@ namespace OMWEntityDissection
         {
             bool oldLogging = debugLogging;
 
-            float width = inRect.width - 2f;
-            Rect logging = DrawBlock(inRect.x, inRect.y + 8f, width, 24f, BlockOutline, "OMW_DebugLoggingLabel".Translate(), "OMW_DebugLoggingDescription".Translate());
+            // Four blocks are taller than the 1.7 options window.
+            float width = inRect.width - 18f;
+            Widgets.BeginScrollView(inRect, ref scrollPosition, new Rect(0f, 0f, width, contentHeight));
+            Rect logging = DrawBlock(0f, 8f, width, 24f, BlockOutline, "OMW_DebugLoggingLabel".Translate(), "OMW_DebugLoggingDescription".Translate());
             Rect checkbox = BlockControl(logging, 24f, 24f);
             Widgets.DrawBoxSolidWithOutline(checkbox, CheckboxFill, CheckboxOutline);
             Widgets.Checkbox(checkbox.x + 2f, checkbox.y + 2f, ref debugLogging, 20f);
 
-            Rect analysis = DrawBlock(inRect.x, logging.yMax + 12f, width, ButtonWidth, BlockOutline, "OMW_AnalysisHeading".Translate(), "OMW_ExportAnalysisDescription".Translate());
+            Rect analysis = DrawBlock(0f, logging.yMax + 12f, width, ButtonWidth, BlockOutline, "OMW_AnalysisHeading".Translate(), "OMW_ExportAnalysisDescription".Translate());
             if (Widgets.ButtonText(BlockControl(analysis, ButtonWidth, 38f), "OMW_ExportAnalysisButton".Translate()))
                 ExportAnalysisToMarkdown();
 
-            Rect removal = DrawBlock(inRect.x, analysis.yMax + 12f, width, ButtonWidth, DangerOutline, "OMW_RemovalHeading".Translate(), "OMW_RemovalDescription".Translate());
+            Rect reveal = DrawBlock(0f, analysis.yMax + 12f, width, ButtonWidth, BlockOutline, "OMW_RevealHeading".Translate(), "OMW_RevealDescription".Translate());
+            if (Widgets.ButtonText(BlockControl(reveal, ButtonWidth, 38f), "OMW_RevealButton".Translate()))
+            {
+                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                    "OMW_RevealConfirm".Translate(),
+                    AnomalyReveal.Apply,
+                    title: "OMW_RevealButton".Translate()));
+            }
+
+            Rect removal = DrawBlock(0f, reveal.yMax + 12f, width, ButtonWidth, DangerOutline, "OMW_RemovalHeading".Translate(), "OMW_RemovalDescription".Translate());
             if (DangerButton(BlockControl(removal, ButtonWidth, 38f), "OMW_PrepareRemovalButton".Translate()))
             {
                 Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
@@ -54,6 +68,8 @@ namespace OMWEntityDissection
                     destructive: true,
                     title: "OMW_PrepareRemovalButton".Translate()));
             }
+            contentHeight = removal.yMax + 2f;
+            Widgets.EndScrollView();
 
             if (oldLogging != debugLogging)
                 Mod.WriteSettings();

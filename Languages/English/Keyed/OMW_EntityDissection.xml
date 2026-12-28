@@ -5,6 +5,12 @@
   <OMW_DebugLoggingDescription>Write the entity, recipe efficiency factor, anomaly study type and amount, and bioferrite yield to the log for every dissection.</OMW_DebugLoggingDescription>
   <OMW_AnalysisHeading>Entity analysis</OMW_AnalysisHeading>
   <OMW_ExportAnalysisDescription>Body size, bioferrite and study for every entity, saved as EntityDissection.md in your save data folder.</OMW_ExportAnalysisDescription>
+  <OMW_RevealHeading>Reveal Anomaly content</OMW_RevealHeading>
+  <OMW_RevealDescription>Shows the anomaly build tab and research, and fills the entity codex, in this save only. This cannot be undone.</OMW_RevealDescription>
+  <OMW_RevealButton>Reveal Anomaly content</OMW_RevealButton>
+  <OMW_RevealConfirm>Reveal all anomaly buildings, entities and research in this save? This cannot be undone.</OMW_RevealConfirm>
+  <OMW_RevealDone>Anomaly buildings, entities and research are revealed in this save.</OMW_RevealDone>
+  <OMW_RevealNoGame>Load a save first.</OMW_RevealNoGame>
   <OMW_RemovalHeading>Before you remove the mod</OMW_RemovalHeading>
   <OMW_RemovalDescription>Destroys every dissection spot, altar and table on every loaded map, including packed up ones and blueprints. This cannot be undone.</OMW_RemovalDescription>
   <OMW_PrepareRemovalButton>Prepare for mod removal</OMW_PrepareRemovalButton>
