@@ -11,8 +11,8 @@
   <OMW_ExportAnalysisButton>Export analysis to Markdown</OMW_ExportAnalysisButton>
   <OMW_ExportAnalysisComplete>Entity analysis exported to: {0}</OMW_ExportAnalysisComplete>
   <OMW_ExportAnalysisFailed>Could not export entity analysis to Markdown. Check the log for details.</OMW_ExportAnalysisFailed>
-  <OMW_PrepareRemovalConfirm>Lorem ipsum veniam occaecat non magna cupidatat ut mollit. Ad enim ad fugiat deserunt commodo labore. Ut adipiscing culpa enim sint eiusmod velit pariatur labore. Mollit sunt incididunt consequat sunt nostrud reprehenderit. Aliquip incididunt cillum consequat ea consequat irure aliqua veniam. Reprehenderit velit velit id.</OMW_PrepareRemovalConfirm>
-  <OMW_PrepareRemovalDone>Lorem ipsum non sit sit dolore nisi mollit irure consequat. Ad et magna quis aliqua sunt id veniam id. Minim.</OMW_PrepareRemovalDone>
+  <OMW_PrepareRemovalConfirm>This will destroy every entity dissection spot, altar and table on every loaded map and interrupt pawns currently using one. This cannot be undone. Continue?</OMW_PrepareRemovalConfirm>
+  <OMW_PrepareRemovalDone>All entity dissection spots, altars and tables were removed and their active bills were interrupted.</OMW_PrepareRemovalDone>
   <OMW_NoEntityDefs>No entity types were found.</OMW_NoEntityDefs>
   <OMW_DissectDebugLog>Dissection | Entity: {0} | Efficiency factor: {1} | Study: {2} +{3} | Bioferrite: {4}</OMW_DissectDebugLog>
 </LanguageData>

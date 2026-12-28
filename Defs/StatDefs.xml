@@ -3,8 +3,8 @@
   <!-- Own stat: material factors on WorkTableEfficiencyFactor would also change butcher tables. -->
   <StatDef>
     <defName>OMW_DissectionEfficiency</defName>
-    <label>lorem amet aliquip</label>
-    <description>Lorem ipsum veniam ex exercitation et sed. Eiusmod id ut aute enim anim tempor eiusmod duis dolor. Laborum exercitation id cupidatat incididunt ullamco adipiscing ullamco velit ea enim. Adipiscing est ullamco proident dolor sunt. Ullamco.</description>
+    <label>dissection efficiency</label>
+    <description>Anomaly study, bioferrite and twisted meat from a dissection on this workbench are multiplied by this value. For dissection altars, the material use changes the efficiency.</description>
     <category>Building</category>
     <defaultBaseValue>1</defaultBaseValue>
     <minValue>0.1</minValue>
