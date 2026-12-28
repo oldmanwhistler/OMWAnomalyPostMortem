@@ -22,6 +22,4 @@ The "entity anomaly table" is disabled with XML patch to avoid confusion with th
 
 ### Cthulhu - Anomaly Expansion
 
-The "reveal all entities" button does not unlock Cthulhu's story research, because the mod gates it behind its own story. 
-
-The reveal button discovers Cthulhu's codex entries, and the mod then sends its Epilogue letter. Do not use the button in a save where you want to earn that ending.
+The "reveal all entities" button skips this mod, because it gates its content behind its own story. Its codex entries, items and research stay locked until the story unlocks them.
