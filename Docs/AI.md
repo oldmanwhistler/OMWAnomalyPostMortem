@@ -5,10 +5,14 @@ This is a free mod with an AI disclosure so you can easily avoid it if that is y
 ## How AI was used
 
 - [Atlas](https://github.com/lordfelixmotosr/atlas)
-  - scaffolding, testing, machine translation, publishing
+  - scaffolding, testing, machine translation
+- Circinus
+  - coding, testing, publishing
 - VS Code + GitHub Copilot + ReSharper
-  - Code completions
+- GPT-6 Luna / Sonnet 5.6
+  - Coding
 - GTP-6 Luna
+  - Imagegen for the three workbenches
 
 ## Anti-AI
 
