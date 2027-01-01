@@ -61,12 +61,12 @@ I enjoy the cosmic horror genre, but if I have to build another holding platform
 
 ## Language Support
 
-- English prepared for keyed translations. I will add support for any languages requested in comments.
+- English and Russian. Prepared for keyed translations. I will add support for any languages requested in comments.
 
 ## Links
 
 - [Changelog](https://github.com/oldmanwhistler/OMWEntityDissection/blob/main/Docs/CHANGELOG.md)
-- [Steam](FIXME)
+- [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3865439336)
 - [GitHub](https://github.com/oldmanwhistler/OMWEntityDissection)
 - [AI Disclosure](https://github.com/oldmanwhistler/OMWEntityDissection/blob/main/Docs/AI.md)
 - [MIT License](https://github.com/oldmanwhistler/OMWEntityDissection/blob/main/LICENSE)
