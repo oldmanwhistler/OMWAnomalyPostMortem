@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <OMW_SettingsCategory>Вскрытие тварей</OMW_SettingsCategory>
+  <OMW_DebugLoggingLabel>Записывать вскрытия в журнал</OMW_DebugLoggingLabel>
+  <OMW_DebugLoggingDescription>При каждом вскрытии записывать в журнал тварь, коэффициент эффективности рецепта, тип и объём изученного и выход биоферрита.</OMW_DebugLoggingDescription>
+  <OMW_AnalysisHeading>Данные о тварях</OMW_AnalysisHeading>
+  <OMW_ExportAnalysisDescription>Размер тела, биоферрит и изучение для каждой твари. Сохраняется в файл EntityDissection.md в папке сохранений.</OMW_ExportAnalysisDescription>
+  <OMW_RevealHeading>Открыть содержимое Anomaly</OMW_RevealHeading>
+  <OMW_RevealDescription>Открывает вкладку строительства и исследования аномалий и заполняет кодекс тёмных феноменов только в этом сохранении. Отменить это нельзя.</OMW_RevealDescription>
+  <OMW_RevealButton>Открыть всё из Anomaly</OMW_RevealButton>
+  <OMW_RevealConfirm>Открыть все постройки, тварей и исследования аномалий в этом сохранении? Отменить это нельзя.</OMW_RevealConfirm>
+  <OMW_RevealDone>Постройки, твари и исследования аномалий открыты в этом сохранении.</OMW_RevealDone>
+  <OMW_RevealNoGame>Сначала загрузите сохранение.</OMW_RevealNoGame>
+  <OMW_RemovalHeading>Перед удалением мода</OMW_RemovalHeading>
+  <OMW_RemovalDescription>Уничтожает все круги, алтари и столы для вскрытия на всех загруженных картах, включая упакованные и чертежи. Отменить это нельзя.</OMW_RemovalDescription>
+  <OMW_PrepareRemovalButton>Подготовить к удалению</OMW_PrepareRemovalButton>
+  <OMW_ExportAnalysisButton>Экспорт в Markdown</OMW_ExportAnalysisButton>
+  <OMW_ExportAnalysisComplete>Данные о тварях сохранены в файл: {0}</OMW_ExportAnalysisComplete>
+  <OMW_ExportAnalysisFailed>Не удалось сохранить данные о тварях в Markdown. Подробности в журнале.</OMW_ExportAnalysisFailed>
+  <OMW_PrepareRemovalConfirm>Все круги, алтари и столы для вскрытия на всех загруженных картах будут уничтожены, а работающие за ними прервут работу. Отменить это нельзя. Продолжить?</OMW_PrepareRemovalConfirm>
+  <OMW_PrepareRemovalDone>Все круги, алтари и столы для вскрытия убраны, работа по их счетам прервана.</OMW_PrepareRemovalDone>
+  <OMW_NoEntityDefs>Типы тварей не найдены.</OMW_NoEntityDefs>
+  <OMW_DissectDebugLog>Вскрытие | Тварь: {0} | Коэффициент эффективности: {1} | Изучение: {2} +{3} | Биоферрит: {4}</OMW_DissectDebugLog>
+  <OMW_DebugSpawnAltars>T: OMWEntityDissection: создать упакованные алтари для вскрытия из всех видов камня и металла</OMW_DebugSpawnAltars>
+  <OMW_DebugSpawnStockpiles>T: OMWEntityDissection: создать склады с трупами тварей</OMW_DebugSpawnStockpiles>
+  <OMW_DebugKillAll>OMWEntityDissection: убить всех тварей</OMW_DebugKillAll>
+  <OMW_DebugStockpileName>Трупы и материалы</OMW_DebugStockpileName>
+</LanguageData>

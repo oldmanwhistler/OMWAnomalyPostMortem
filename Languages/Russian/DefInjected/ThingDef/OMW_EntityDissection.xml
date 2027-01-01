@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <OMW_EntityDissectionAltar.label>алтарь для вскрытия тварей</OMW_EntityDissectionAltar.label>
+  <OMW_EntityDissectionAltar.description>Круглый алтарь для вскрытия трупов тварей. Тёмное исследование даёт знания об аномалиях, жуткое мясо и биоферрит.</OMW_EntityDissectionAltar.description>
+  <OMW_EntityDissectionSpot.label>круг для вскрытия тварей</OMW_EntityDissectionSpot.label>
+  <OMW_EntityDissectionSpot.description>Начертанный круг для вскрытия трупов тварей. Тёмное исследование даёт знания об аномалиях, жуткое мясо и биоферрит.</OMW_EntityDissectionSpot.description>
+  <OMW_EntityDissectionTable.label>стол для вскрытия тварей</OMW_EntityDissectionTable.label>
+  <OMW_EntityDissectionTable.description>Рабочий стол для вскрытия трупов тварей. Тёмное исследование даёт знания об аномалиях, жуткое мясо и биоферрит.</OMW_EntityDissectionTable.description>
+</LanguageData>

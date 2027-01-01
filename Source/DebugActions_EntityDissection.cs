@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using LudeonTK;
@@ -8,8 +9,28 @@ namespace OMWEntityDissection
 {
     public static class DebugActions_EntityDissection
     {
-        [DebugAction("OMW", "OMWEntityDissection: Spawn minified dissection altars in every stone/metal", requiresAnomaly = true,
-            actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        // The label stays English so pinned palette entries survive a change of language.
+        [DebugActionYielder]
+        public static IEnumerable<DebugActionNode> Actions()
+        {
+            yield return Node("T: OMWEntityDissection: Spawn minified dissection altars in every stone/metal",
+                "OMW_DebugSpawnAltars", DebugActionType.ToolMap, SpawnMinifiedDissectionAltars);
+            yield return Node("T: OMWEntityDissection: Spawn entity corpse stockpiles",
+                "OMW_DebugSpawnStockpiles", DebugActionType.ToolMap, SpawnDissectionTestStockpiles);
+            yield return Node("OMWEntityDissection: Kill all entities",
+                "OMW_DebugKillAll", DebugActionType.Action, KillAllEntities);
+        }
+
+        private static DebugActionNode Node(string label, string key, DebugActionType actionType, Action action)
+        {
+            return new DebugActionNode(label, actionType, action)
+            {
+                category = "OMW",
+                labelGetter = () => key.Translate(),
+                sourceAttribute = new DebugActionAttribute(requiresAnomaly: true) { allowedGameStates = AllowedGameStates.PlayingOnMap }
+            };
+        }
+
         public static void SpawnMinifiedDissectionAltars()
         {
             Map map = Find.CurrentMap;
@@ -108,15 +129,13 @@ namespace OMWEntityDissection
                 category.defName == "Metallic" || category.defName == "Stony");
         }
 
-        [DebugAction("OMW", "OMWEntityDissection: Spawn entity corpse stockpiles", requiresAnomaly = true,
-            actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         public static void SpawnDissectionTestStockpiles()
         {
             Map map = Find.CurrentMap;
             if (map == null)
                 return;
 
-            Zone_Stockpile? zone = CreateZone(map, 30, "Corpses and materials", UI.MouseCell());
+            Zone_Stockpile? zone = CreateZone(map, 30, "OMW_DebugStockpileName".Translate(), UI.MouseCell());
             if (zone == null)
             {
                 Log.Warning("Could not find clear map space for the dissection test stockpile.");
@@ -127,8 +146,6 @@ namespace OMWEntityDissection
             FillWithStoneAndMetal(zone, map);
         }
 
-        [DebugAction("OMW", "OMWEntityDissection: Kill all entities", requiresAnomaly = true,
-            actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         public static void KillAllEntities()
         {
             KillEntities(Find.CurrentMap);

@@ -21,4 +21,8 @@
   <OMW_PrepareRemovalDone>All entity dissection spots, altars and tables were removed and their active bills were interrupted.</OMW_PrepareRemovalDone>
   <OMW_NoEntityDefs>No entity types were found.</OMW_NoEntityDefs>
   <OMW_DissectDebugLog>Dissection | Entity: {0} | Efficiency factor: {1} | Study: {2} +{3} | Bioferrite: {4}</OMW_DissectDebugLog>
+  <OMW_DebugSpawnAltars>T: OMWEntityDissection: Spawn minified dissection altars in every stone/metal</OMW_DebugSpawnAltars>
+  <OMW_DebugSpawnStockpiles>T: OMWEntityDissection: Spawn entity corpse stockpiles</OMW_DebugSpawnStockpiles>
+  <OMW_DebugKillAll>OMWEntityDissection: Kill all entities</OMW_DebugKillAll>
+  <OMW_DebugStockpileName>Corpses and materials</OMW_DebugStockpileName>
 </LanguageData>

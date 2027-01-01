@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <OMW_DissectEntityCorpse.label>вскрыть труп твари</OMW_DissectEntityCorpse.label>
+  <OMW_DissectEntityCorpse.description>Вскрыть труп твари, чтобы получить знания об аномалиях и материалы.</OMW_DissectEntityCorpse.description>
+  <OMW_DissectEntityCorpse.jobString>Вскрывает труп твари.</OMW_DissectEntityCorpse.jobString>
+</LanguageData>

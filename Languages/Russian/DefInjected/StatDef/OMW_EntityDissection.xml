@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <OMW_DissectionEfficiency.label>эффективность вскрытия</OMW_DissectionEfficiency.label>
+  <OMW_DissectionEfficiency.description>Знания об аномалиях, биоферрит и жуткое мясо от вскрытия на этом верстаке умножаются на это значение. У алтарей для вскрытия эффективность зависит от материала.</OMW_DissectionEfficiency.description>
+</LanguageData>
